@@ -54,10 +54,16 @@ IF @ChuSanId IS NULL AND EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'chus
 BEGIN
     UPDATE dbo.TAI_KHOAN
     SET Email = 'chusan.mau@gmail.com',
+        MatKhau = 'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', -- hash cua 'Password123@'
+        VaiTro = 'CHU_SAN',
+        TrangThai = 'HOAT_DONG',
         UserName = 'chusan.mau@gmail.com',
         NormalizedUserName = 'CHUSAN.MAU@GMAIL.COM',
         NormalizedEmail = 'CHUSAN.MAU@GMAIL.COM',
         EmailConfirmed = 1,
+        LockoutEnabled = 1,
+        LockoutEnd = NULL,
+        AccessFailedCount = 0,
         SecurityStamp = CONVERT(NVARCHAR(36), NEWID()),
         ConcurrencyStamp = CONVERT(NVARCHAR(36), NEWID())
     WHERE Email = 'chusan.mau@badmibooking.com';
@@ -85,6 +91,23 @@ BEGIN
     );
 
     SET @ChuSanId = SCOPE_IDENTITY();
+END
+ELSE
+BEGIN
+    UPDATE dbo.TAI_KHOAN
+    SET MatKhau = 'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', -- hash cua 'Password123@'
+        VaiTro = 'CHU_SAN',
+        TrangThai = 'HOAT_DONG',
+        UserName = 'chusan.mau@gmail.com',
+        NormalizedUserName = 'CHUSAN.MAU@GMAIL.COM',
+        NormalizedEmail = 'CHUSAN.MAU@GMAIL.COM',
+        EmailConfirmed = 1,
+        LockoutEnabled = 1,
+        LockoutEnd = NULL,
+        AccessFailedCount = 0,
+        SecurityStamp = COALESCE(NULLIF(SecurityStamp, ''), CONVERT(NVARCHAR(36), NEWID())),
+        ConcurrencyStamp = COALESCE(NULLIF(ConcurrencyStamp, ''), CONVERT(NVARCHAR(36), NEWID()))
+    WHERE MaTK = @ChuSanId;
 END;
 
 IF @ChuSanRoleId IS NOT NULL
@@ -123,10 +146,16 @@ IF @KhachHangId IS NULL AND EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'k
 BEGIN
     UPDATE dbo.TAI_KHOAN
     SET Email = 'khachhang.mau@gmail.com',
+        MatKhau = 'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', -- hash cua 'Password123@'
+        VaiTro = 'KHACH_HANG',
+        TrangThai = 'HOAT_DONG',
         UserName = 'khachhang.mau@gmail.com',
         NormalizedUserName = 'KHACHHANG.MAU@GMAIL.COM',
         NormalizedEmail = 'KHACHHANG.MAU@GMAIL.COM',
         EmailConfirmed = 1,
+        LockoutEnabled = 1,
+        LockoutEnd = NULL,
+        AccessFailedCount = 0,
         SecurityStamp = CONVERT(NVARCHAR(36), NEWID()),
         ConcurrencyStamp = CONVERT(NVARCHAR(36), NEWID())
     WHERE Email = 'khachhang.mau@badmibooking.com';
@@ -154,6 +183,23 @@ BEGIN
     );
 
     SET @KhachHangId = SCOPE_IDENTITY();
+END
+ELSE
+BEGIN
+    UPDATE dbo.TAI_KHOAN
+    SET MatKhau = 'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', -- hash cua 'Password123@'
+        VaiTro = 'KHACH_HANG',
+        TrangThai = 'HOAT_DONG',
+        UserName = 'khachhang.mau@gmail.com',
+        NormalizedUserName = 'KHACHHANG.MAU@GMAIL.COM',
+        NormalizedEmail = 'KHACHHANG.MAU@GMAIL.COM',
+        EmailConfirmed = 1,
+        LockoutEnabled = 1,
+        LockoutEnd = NULL,
+        AccessFailedCount = 0,
+        SecurityStamp = COALESCE(NULLIF(SecurityStamp, ''), CONVERT(NVARCHAR(36), NEWID())),
+        ConcurrencyStamp = COALESCE(NULLIF(ConcurrencyStamp, ''), CONVERT(NVARCHAR(36), NEWID()))
+    WHERE MaTK = @KhachHangId;
 END;
 
 IF @KhachRoleId IS NOT NULL
@@ -168,7 +214,7 @@ BEGIN
     VALUES (@KhachHangId, @KhachRoleId);
 END;
 
-/* 2.1. DAM BAO CO TAI KHOAN ADMIN (DUNG DUOI @gmail.com & DONG BO VOI 04_create_admin_account.sql) */
+/* 2.1. DAM BAO CO TAI KHOAN ADMIN (DUNG DUOI @gmail.com & DONG BO VOI 03_create_admin_account.sql) */
 DECLARE @AdminRoleId INT = (SELECT TOP 1 Id FROM dbo.AspNetRoles WHERE NormalizedName = 'ADMIN');
 IF @AdminRoleId IS NULL
 BEGIN
@@ -195,6 +241,23 @@ BEGIN
         'ADMIN@GMAIL.COM', CONVERT(NVARCHAR(36), NEWID()), CONVERT(NVARCHAR(36), NEWID()), SYSUTCDATETIME(), 1,
         1, 0, 1, 0
     );
+END
+ELSE
+BEGIN
+    UPDATE dbo.TAI_KHOAN
+    SET MatKhau = 'AQAAAAIAAYagAAAAELtEDyt7vVilkcbMR/tDgbLUC4qAX10fE85kUTZWzWQwdOi/glVErSHwzeQFu+KFZg==', -- hash cua '12345678'
+        VaiTro = 'ADMIN',
+        TrangThai = 'HOAT_DONG',
+        UserName = 'admin@gmail.com',
+        NormalizedUserName = 'ADMIN@GMAIL.COM',
+        NormalizedEmail = 'ADMIN@GMAIL.COM',
+        EmailConfirmed = 1,
+        LockoutEnabled = 1,
+        LockoutEnd = NULL,
+        AccessFailedCount = 0,
+        SecurityStamp = COALESCE(NULLIF(SecurityStamp, ''), CONVERT(NVARCHAR(36), NEWID())),
+        ConcurrencyStamp = COALESCE(NULLIF(ConcurrencyStamp, ''), CONVERT(NVARCHAR(36), NEWID()))
+    WHERE Email = 'admin@gmail.com';
 END;
 
 -- Gan quyen ADMIN trong AspNetUserRoles cho tat ca tai khoan co vai tro ADMIN

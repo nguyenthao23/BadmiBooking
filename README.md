@@ -55,7 +55,7 @@ badmi-booking/
 ├── database/                     # Script cơ sở dữ liệu SQL Server
 │   ├── 01_schema_master.sql      # Master DDL: 24 bảng, chỉ mục, 6 triggers, 51 stored procedures
 │   ├── 02_seed_master.sql        # Dữ liệu mẫu: 15 phường/xã, 22 cơ sở sân, sân con, lịch đặt, ghép sân
-│   └── 04_create_admin_account.sql # Tạo hoặc cấp quyền tài khoản Quản trị viên
+│   └── 03_create_admin_account.sql # Tạo hoặc cấp quyền tài khoản Quản trị viên
 ├── frontend/                     # Mã nguồn Giao diện người dùng
 │   ├── assets/images/            # Banner, logo, avatar, ảnh đăng nhập
 │   ├── css/                      # Design System (tokens, base, layout, components, pages)
@@ -92,7 +92,7 @@ sqlcmd -S "localhost\SQLEXPRESS" -d master -C -l 60 -i "database\01_schema_maste
 sqlcmd -S "localhost\SQLEXPRESS" -d BadmiBook -C -l 60 -i "database\02_seed_master.sql" -b
 
 # 3. Tạo hoặc cấp quyền tài khoản Quản trị viên (admin@gmail.com)
-sqlcmd -S "localhost\SQLEXPRESS" -d BadmiBook -C -l 60 -i "database\04_create_admin_account.sql" -b
+sqlcmd -S "localhost\SQLEXPRESS" -d BadmiBook -C -l 60 -i "database\03_create_admin_account.sql" -b
 ```
 
 #### Danh mục 24 bảng nghiệp vụ chính
@@ -165,7 +165,7 @@ Truy cập:
 |:---|:---|:---|:---|:---|
 | **Khách hàng** (`KHACH_HANG`) | `khachhang.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Tìm kiếm sân, đặt lịch, thanh toán, ghép sân, đánh giá |
 | **Chủ sân** (`CHU_SAN`) | `chusan.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Quản lý 22 cơ sở mẫu, ma trận lịch, duyệt đơn, bảng giá, doanh thu |
-| **Quản trị viên** (`ADMIN`) | `admin@gmail.com` | `12345678` | `database/02_seed_master.sql` / `database/04_create_admin_account.sql` | `EmailConfirmed = 1` · KPI toàn sàn, duyệt hồ sơ pháp lý cơ sở, quản lý người dùng |
+| **Quản trị viên** (`ADMIN`) | `admin@gmail.com` | `12345678` | `database/02_seed_master.sql` / `database/03_create_admin_account.sql` | `EmailConfirmed = 1` · KPI toàn sàn, duyệt hồ sơ pháp lý cơ sở, quản lý người dùng |
 
 > **Lưu ý về xác thực Gmail / OTP**: Các tài khoản mẫu trên đã đúng định dạng `@gmail.com` và được đánh dấu `EmailConfirmed = 1` để đăng nhập trực tiếp bằng email + mật khẩu. Tuy nhiên, đây là địa chỉ Gmail giả lập (không phải hộp thư thật) nên không thể nhận mã OTP thật cho luồng **Quên mật khẩu** hoặc dùng cho **Đăng nhập Google** — khi kiểm thử các luồng đó, hãy tự đăng ký bằng một Gmail thật trên trang `pages/dang_nhap.html`.
 

@@ -439,9 +439,7 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
 <div class="flex items-center justify-between pb-4 border-b border-surface-container">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-on-surface leading-tight font-bold">Bảng giá áp dụng</h2>
-<p class="text-xs text-on-surface-variant mt-0.5">Áp dụng theo mốc giờ và loại sân</p>
 </div>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-primary border border-surface-container-high text-xs font-semibold shrink-0" id="display-cutoff-badge">Mốc đổi giá: 17:00</span>
 </div>
 <div class="flex flex-col gap-3 mt-4">
   <!-- Sân tiêu chuẩn -->
@@ -451,7 +449,6 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
         <span class="font-bold text-xs text-slate-800 uppercase tracking-wide">Sân tiêu chuẩn</span>
       </div>
-      <span class="text-[11px] text-slate-400 font-medium" id="display-standard-policy-summary">Trước / sau mốc giờ</span>
     </div>
     <div class="grid grid-cols-2 gap-2 text-xs">
       <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
@@ -475,7 +472,6 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
         <span class="w-2 h-2 rounded-full bg-amber-500"></span>
         <span class="font-bold text-xs text-slate-800 uppercase tracking-wide">Sân VIP</span>
       </div>
-      <span class="text-[11px] text-slate-400 font-medium" id="display-vip-policy-summary">Trước / sau mốc giờ</span>
     </div>
     <div class="grid grid-cols-2 gap-2 text-xs">
       <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-between">
@@ -491,7 +487,6 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
 </div>
 </div>
 <div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm border-t border-surface-container">
-<span class="text-xs text-on-surface-variant">Áp dụng tự động theo loại sân</span>
 <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-xs font-semibold hover:bg-tertiary-container transition-all shadow-sm" onclick="openPricePolicyModal()">
   <span class="material-symbols-outlined text-sm">edit</span>
   <span>Chỉnh sửa bảng giá</span>
@@ -1019,13 +1014,6 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
         <div class="flex flex-wrap items-center gap-3">
           <input type="time" id="policy-peak-hour" required value="17:00"
             class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer w-32">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[11px] text-slate-500 font-medium">Chọn nhanh:</span>
-            <button type="button" class="btn-quick-cutoff px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-all" data-time="16:00">16:00</button>
-            <button type="button" class="btn-quick-cutoff px-2.5 py-1 rounded-md bg-primary text-white border border-primary text-xs font-semibold transition-all shadow-2xs" data-time="17:00">17:00</button>
-            <button type="button" class="btn-quick-cutoff px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-all" data-time="18:00">18:00</button>
-            <button type="button" class="btn-quick-cutoff px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-all" data-time="19:00">19:00</button>
-          </div>
         </div>
       </div>
 
@@ -1092,30 +1080,6 @@ html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: rgba(
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] pointer-events-none font-medium">đ/h</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Chính sách đặt & hủy sân -->
-      <div class="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/70 flex flex-col gap-2.5">
-        <span class="font-semibold text-xs text-slate-800">Chính sách giữ chỗ &amp; Hủy hoàn tiền</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block font-medium text-slate-600 mb-1 text-[11px]" for="policy-cancel-time">Hủy sân miễn phí trước</label>
-            <select id="policy-cancel-time" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
-              <option>2 tiếng trước giờ chơi</option>
-              <option selected="">4 tiếng trước giờ chơi</option>
-              <option>6 tiếng trước giờ chơi</option>
-              <option>24 tiếng trước giờ chơi</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-medium text-slate-600 mb-1 text-[11px]" for="policy-refund-rate">Tỷ lệ hoàn tiền</label>
-            <input type="text" id="policy-refund-rate" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" value="100% hoàn tiền">
-          </div>
-          <div>
-            <label class="block font-medium text-slate-600 mb-1 text-[11px]" for="policy-payment-timeout">Thời gian giữ slot</label>
-            <input type="text" id="policy-payment-timeout" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" value="10 phút giữ slot">
           </div>
         </div>
       </div>

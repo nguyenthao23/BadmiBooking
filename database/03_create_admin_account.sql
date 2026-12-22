@@ -45,16 +45,23 @@ BEGIN
     SET HoTen = N'Quản Trị Viên Hệ Thống',
         MatKhau = 'AQAAAAIAAYagAAAAELtEDyt7vVilkcbMR/tDgbLUC4qAX10fE85kUTZWzWQwdOi/glVErSHwzeQFu+KFZg==',
         SoDienThoai = '0905000002',
+        UserName = 'admin@gmail.com',
+        NormalizedUserName = 'ADMIN@GMAIL.COM',
+        NormalizedEmail = 'ADMIN@GMAIL.COM',
         SecurityStamp = CONVERT(nvarchar(36), NEWID()),
         ConcurrencyStamp = CONVERT(nvarchar(36), NEWID()),
         EmailConfirmed = 1,
         LockoutEnabled = 1,
+        LockoutEnd = NULL,
         AccessFailedCount = 0,
         TrangThai = 'HOAT_DONG',
         VaiTro = 'ADMIN'
     WHERE Email = 'admin@gmail.com';
 
     DECLARE @ExistingAdminId INT = (SELECT MaTK FROM dbo.TAI_KHOAN WHERE Email = 'admin@gmail.com');
+    DELETE FROM dbo.AspNetUserRoles
+    WHERE UserId = @ExistingAdminId AND RoleId <> @RoleIdAdmin;
+
     IF NOT EXISTS (SELECT 1 FROM dbo.AspNetUserRoles WHERE UserId = @ExistingAdminId AND RoleId = @RoleIdAdmin)
     BEGIN
         INSERT INTO dbo.AspNetUserRoles (UserId, RoleId)

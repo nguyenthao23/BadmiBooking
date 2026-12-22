@@ -1240,14 +1240,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('.lbl-peak-cutoff').forEach(el => {
       el.textContent = cutoff;
     });
-
-    document.querySelectorAll('.btn-quick-cutoff').forEach(btn => {
-      if (btn.getAttribute('data-time') === cutoff) {
-        btn.className = 'btn-quick-cutoff px-2.5 py-1 rounded-md bg-primary text-white border border-primary text-xs font-semibold transition-all shadow-2xs';
-      } else {
-        btn.className = 'btn-quick-cutoff px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium transition-all';
-      }
-    });
   }
 
   const peakHourInputEl = document.getElementById('policy-peak-hour');
@@ -1259,17 +1251,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       updateCutoffLabels(peakHourInputEl.value);
     });
   }
-
-  document.querySelectorAll('.btn-quick-cutoff').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const time = btn.getAttribute('data-time');
-      const peakInput = document.getElementById('policy-peak-hour');
-      if (peakInput && time) {
-        peakInput.value = time;
-        updateCutoffLabels(time);
-      }
-    });
-  });
 
   window.openPricePolicyModal = async function() {
     const m = document.getElementById('price-policy-modal');
