@@ -21,7 +21,7 @@ public interface IPasswordResetDelivery
 {
     bool IsConfigured { get; }
     Task SendAsync(string recipient, string code, CancellationToken ct);
-    Task SendRegistrationOtpAsync(string recipient, string code, string type, CancellationToken ct);
+    Task SendRegistrationOtpAsync(string recipient, string code, CancellationToken ct);
 }
 
 public sealed class PasswordResetDelivery(IOptions<SmtpOptions> options, ILogger<PasswordResetDelivery>? logger = null) : IPasswordResetDelivery
@@ -88,23 +88,16 @@ public sealed class PasswordResetDelivery(IOptions<SmtpOptions> options, ILogger
         logger?.LogInformation("Đã gửi email khôi phục thành công tới {Recipient} qua SMTP {Host}", recipient, settings.Host);
     }
 
-    public async Task SendRegistrationOtpAsync(string recipient, string code, string type, CancellationToken ct)
+    public async Task SendRegistrationOtpAsync(string recipient, string code, CancellationToken ct)
     {
         if (!IsConfigured || string.IsNullOrWhiteSpace(settings.Password))
             throw new InvalidOperationException("Hệ thống SMTP gửi email thật chưa được cấu hình đầy đủ thông tin xác thực.");
 
-        logger?.LogInformation("Đang gửi email mã OTP đăng ký [{Type}] tới {Recipient} qua SMTP {Host}:{Port}", type, recipient, settings.Host, settings.Port);
+        logger?.LogInformation("Đang gửi email mã OTP đăng ký tới {Recipient} qua SMTP {Host}:{Port}", recipient, settings.Host, settings.Port);
 
-        var isGoogleMerge = string.Equals(type, "LINK_GOOGLE_ACCOUNT", StringComparison.OrdinalIgnoreCase);
-        var subject = isGoogleMerge
-            ? "BadmiBook - Mã xác thực gộp mật khẩu tài khoản Google"
-            : "BadmiBook - Mã xác thực đăng ký tài khoản";
-        var subtitle = isGoogleMerge
-            ? "Xác thực & Thiết lập mật khẩu cho tài khoản Google"
-            : "Xác thực tạo tài khoản mới";
-        var intro = isGoogleMerge
-            ? $"Hệ thống nhận được yêu cầu thiết lập mật khẩu trực tiếp cho tài khoản Google liên kết với email <strong>{recipient}</strong>. Vui lòng sử dụng mã OTP dưới đây để xác minh chính chủ:"
-            : $"Chào mừng bạn đến với BadmiBook! Để hoàn tất việc tạo tài khoản cho email <strong>{recipient}</strong>, vui lòng nhập mã xác thực OTP bên dưới:";
+        var subject = "BadmiBook - Mã xác thực đăng ký tài khoản";
+        var subtitle = "Xác thực tạo tài khoản mới";
+        var intro = $"Chào mừng bạn đến với BadmiBook! Để hoàn tất việc tạo tài khoản cho email <strong>{recipient}</strong>, vui lòng nhập mã xác thực OTP bên dưới:";
 
         using var message = new MailMessage
         {

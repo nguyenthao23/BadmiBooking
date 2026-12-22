@@ -408,11 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resetRegOtpSubmitButton();
 
     if (lblRegOtpDesc) {
-      if (registrationType === 'LINK_GOOGLE_ACCOUNT') {
-        lblRegOtpDesc.innerHTML = `Email này đã liên kết với tài khoản Google.<br>Hệ thống đã gửi mã OTP gồm 6 số tới Gmail:<br><strong style="color: #0284c7;">${safeEmail}</strong><br><small style="color: #64748b;">(Nhập OTP để xác thực chính chủ và hoàn tất thiết lập mật khẩu)</small>`;
-      } else {
-        lblRegOtpDesc.innerHTML = `Mã xác thực gồm 6 số đã được gửi tới Gmail:<br><strong style="color: #0284c7;">${safeEmail}</strong>`;
-      }
+      lblRegOtpDesc.innerHTML = `Mã xác thực gồm 6 số đã được gửi tới Gmail:<br><strong style="color: #0284c7;">${safeEmail}</strong>`;
     }
 
     startOtpCooldown(60);

@@ -106,7 +106,6 @@ public static class DependencyInjection
         services.AddScoped<IBookingService, BookingService>();
         services.AddScoped<IPublicDataService, PublicDataService>();
         services.AddScoped<IHealthService, HealthService>();
-        services.AddScoped<IRoleAccessService, RoleAccessService>();
         services.AddScoped<IMatchService, MatchService>();
         services.AddScoped<IPaymentService, PaymentService>();
 

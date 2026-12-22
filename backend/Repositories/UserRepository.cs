@@ -14,13 +14,6 @@ public sealed class UserRepository(AppDbContext context) : IUserRepository
 {
     private const string SessionProvider = "BadmiBooking";
 
-    public async Task<bool> RoleExistsAsync(string role, CancellationToken ct)
-    {
-        return await context.UserRoles
-            .AsNoTracking()
-            .AnyAsync(r => r.NormalizedName == role, ct);
-    }
-
     public async Task<int> CreateUserWithRoleAndSessionAsync(UserAccount user, string role, IssuedAuthToken token, CancellationToken ct, BadmiBooking.Api.Dtos.OwnerVenueRegistration? venue = null)
     {
         var roleEntity = await context.UserRoles
@@ -102,34 +95,6 @@ public sealed class UserRepository(AppDbContext context) : IUserRepository
             .Include(u => u.RoleMappings)
                 .ThenInclude(m => m.Role)
             .Where(u => u.NormalizedEmail == normalizedEmail)
-            .ToListAsync(ct);
-
-        if (users.Count == 0) return null;
-
-        var user = users.First();
-
-        var roles = user.RoleMappings
-            .Select(m => m.Role?.NormalizedName?.Trim())
-            .Where(r => !string.IsNullOrWhiteSpace(r))
-            .Select(r => r!)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(r => UserRoleType.GetPriority(r))
-            .ToList();
-
-        if (roles.Count > 0)
-        {
-            user.Role = roles[0];
-        }
-
-        return user;
-    }
-
-    public async Task<UserAccount?> FindByPhoneNumberAsync(string phoneNumber, CancellationToken ct)
-    {
-        var users = await context.UserAccounts
-            .Include(u => u.RoleMappings)
-                .ThenInclude(m => m.Role)
-            .Where(u => u.PhoneNumber == phoneNumber)
             .ToListAsync(ct);
 
         if (users.Count == 0) return null;
@@ -356,18 +321,6 @@ public sealed class UserRepository(AppDbContext context) : IUserRepository
         return user;
     }
 
-    public async Task UpdatePasswordAsync(int userId, string passwordHash, CancellationToken ct)
-    {
-        var newSecurityStamp = Guid.NewGuid().ToString("D");
-        await context.UserAccounts
-            .Where(u => u.Id == userId)
-            .ExecuteUpdateAsync(s => s
-                .SetProperty(u => u.PasswordHash, passwordHash)
-                .SetProperty(u => u.SecurityStamp, newSecurityStamp)
-                .SetProperty(u => u.AccessFailedCount, 0)
-                .SetProperty(u => u.LockoutEnd, (DateTimeOffset?)null), ct);
-    }
-
     public async Task UpdatePasswordAndSessionAsync(int userId, string passwordHash, string securityStamp, IssuedAuthToken token, CancellationToken ct)
     {
         var user = await context.UserAccounts.FindAsync([userId], ct);
@@ -479,17 +432,5 @@ public sealed class UserRepository(AppDbContext context) : IUserRepository
             existing.Value = googleId;
         }
         await context.SaveChangesAsync(ct);
-    }
-
-    public async Task UpdatePasswordOnlyAsync(int userId, string passwordHash, CancellationToken ct)
-    {
-        var user = await context.UserAccounts.FirstOrDefaultAsync(u => u.Id == userId, ct);
-        if (user is not null)
-        {
-            user.PasswordHash = passwordHash;
-            user.SecurityStamp = Guid.NewGuid().ToString("D");
-            user.EmailConfirmed = true;
-            await context.SaveChangesAsync(ct);
-        }
     }
 }

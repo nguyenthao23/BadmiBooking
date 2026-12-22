@@ -8,8 +8,6 @@ GO
 
 /* ============================================================
    DU LIEU MAU BADMI BOOKING - 15 PHUONG/XA, 22 CO SO SAN
- 
-   - HinhAnh dung duong dan static file tu backend: /uploads/venues/...
    ============================================================ */
 
 /* 1. DANH MUC 15 PHUONG, XA MOI */
@@ -47,56 +45,61 @@ WHERE NOT EXISTS
 );
 GO
 
-/* 2. DAM BAO CO TAI KHOAN CHU SAN VA KHACH HANG MAU */
-DECLARE @ChuSanId INT =
-(
-    SELECT TOP 1 MaTK
-    FROM dbo.TAI_KHOAN
-    WHERE VaiTro = 'CHU_SAN'
-    ORDER BY MaTK
-);
-DECLARE @ChuSanRoleId INT;
+/* 2. DAM BAO CO TAI KHOAN CHU SAN VA KHACH HANG MAU (DUNG DUOI @gmail.com & EmailConfirmed = 1) */
+DECLARE @ChuSanRoleId INT = (SELECT TOP 1 Id FROM dbo.AspNetRoles WHERE NormalizedName = 'CHU_SAN');
+DECLARE @ChuSanId INT = (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE Email = 'chusan.mau@gmail.com');
+
+-- Nang cap tai khoan mau cu (chusan.mau@badmibooking.com) neu co de giu nguyen lien ket 22 co so san
+IF @ChuSanId IS NULL AND EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'chusan.mau@badmibooking.com')
+BEGIN
+    UPDATE dbo.TAI_KHOAN
+    SET Email = 'chusan.mau@gmail.com',
+        UserName = 'chusan.mau@gmail.com',
+        NormalizedUserName = 'CHUSAN.MAU@GMAIL.COM',
+        NormalizedEmail = 'CHUSAN.MAU@GMAIL.COM',
+        EmailConfirmed = 1,
+        SecurityStamp = CONVERT(NVARCHAR(36), NEWID()),
+        ConcurrencyStamp = CONVERT(NVARCHAR(36), NEWID())
+    WHERE Email = 'chusan.mau@badmibooking.com';
+
+    SET @ChuSanId = (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE Email = 'chusan.mau@gmail.com');
+END;
 
 IF @ChuSanId IS NULL
 BEGIN
+    -- Mat khau mac dinh: Password123@
     INSERT INTO dbo.TAI_KHOAN
     (
         HoTen, Email, MatKhau, SoDienThoai, VaiTro, TrangThai,
         UserName, NormalizedUserName, NormalizedEmail,
-        SecurityStamp, ConcurrencyStamp
+        EmailConfirmed, PhoneNumberConfirmed, TwoFactorEnabled,
+        LockoutEnabled, AccessFailedCount, SecurityStamp, ConcurrencyStamp, NgayTao
     )
     VALUES
     (
-        N'Chủ Sân Mẫu', 'chusan.mau@badmibooking.com',
+        N'Chủ Sân Mẫu', 'chusan.mau@gmail.com',
         'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', '0905111222', 'CHU_SAN', 'HOAT_DONG',
-        'chusan.mau@badmibooking.com', 'CHUSAN.MAU@BADMIBOOKING.COM',
-        'CHUSAN.MAU@BADMIBOOKING.COM', NEWID(), NEWID()
+        'chusan.mau@gmail.com', 'CHUSAN.MAU@GMAIL.COM', 'CHUSAN.MAU@GMAIL.COM',
+        1, 0, 0,
+        1, 0, CONVERT(NVARCHAR(36), NEWID()), CONVERT(NVARCHAR(36), NEWID()), SYSUTCDATETIME()
     );
 
     SET @ChuSanId = SCOPE_IDENTITY();
+END;
 
-    SET @ChuSanRoleId =
-    (
-        SELECT TOP 1 Id
-        FROM dbo.AspNetRoles
-        WHERE NormalizedName = 'CHU_SAN'
-    );
-
-    IF @ChuSanRoleId IS NOT NULL
-       AND NOT EXISTS
-       (
-           SELECT 1
-           FROM dbo.AspNetUserRoles
-           WHERE UserId = @ChuSanId AND RoleId = @ChuSanRoleId
-       )
-    BEGIN
-        INSERT INTO dbo.AspNetUserRoles (UserId, RoleId)
-        VALUES (@ChuSanId, @ChuSanRoleId);
-    END;
+IF @ChuSanRoleId IS NOT NULL
+   AND NOT EXISTS
+   (
+       SELECT 1
+       FROM dbo.AspNetUserRoles
+       WHERE UserId = @ChuSanId AND RoleId = @ChuSanRoleId
+   )
+BEGIN
+    INSERT INTO dbo.AspNetUserRoles (UserId, RoleId)
+    VALUES (@ChuSanId, @ChuSanRoleId);
 END;
 
 -- Repair role mappings and username metadata for every seeded/existing owner account.
-SET @ChuSanRoleId = (SELECT TOP 1 Id FROM dbo.AspNetRoles WHERE NormalizedName = 'CHU_SAN');
 IF @ChuSanRoleId IS NOT NULL
 BEGIN
     UPDATE dbo.TAI_KHOAN
@@ -112,53 +115,60 @@ BEGIN
       AND NOT EXISTS (SELECT 1 FROM dbo.AspNetUserRoles ur WHERE ur.UserId = tk.MaTK AND ur.RoleId = @ChuSanRoleId);
 END;
 
-DECLARE @KhachHangId INT =
-(
-    SELECT TOP 1 MaTK
-    FROM dbo.TAI_KHOAN
-    WHERE VaiTro = 'KHACH_HANG'
-    ORDER BY MaTK
-);
+DECLARE @KhachRoleId INT = (SELECT TOP 1 Id FROM dbo.AspNetRoles WHERE NormalizedName = 'KHACH_HANG');
+DECLARE @KhachHangId INT = (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE Email = 'khachhang.mau@gmail.com');
+
+-- Nang cap tai khoan mau cu (khachhang.mau@badmibooking.com) neu co de giu nguyen lien ket lich dat va danh gia
+IF @KhachHangId IS NULL AND EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'khachhang.mau@badmibooking.com')
+BEGIN
+    UPDATE dbo.TAI_KHOAN
+    SET Email = 'khachhang.mau@gmail.com',
+        UserName = 'khachhang.mau@gmail.com',
+        NormalizedUserName = 'KHACHHANG.MAU@GMAIL.COM',
+        NormalizedEmail = 'KHACHHANG.MAU@GMAIL.COM',
+        EmailConfirmed = 1,
+        SecurityStamp = CONVERT(NVARCHAR(36), NEWID()),
+        ConcurrencyStamp = CONVERT(NVARCHAR(36), NEWID())
+    WHERE Email = 'khachhang.mau@badmibooking.com';
+
+    SET @KhachHangId = (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE Email = 'khachhang.mau@gmail.com');
+END;
 
 IF @KhachHangId IS NULL
 BEGIN
+    -- Mat khau mac dinh: Password123@
     INSERT INTO dbo.TAI_KHOAN
     (
         HoTen, Email, MatKhau, SoDienThoai, VaiTro, TrangThai,
         UserName, NormalizedUserName, NormalizedEmail,
-        SecurityStamp, ConcurrencyStamp
+        EmailConfirmed, PhoneNumberConfirmed, TwoFactorEnabled,
+        LockoutEnabled, AccessFailedCount, SecurityStamp, ConcurrencyStamp, NgayTao
     )
     VALUES
     (
-        N'Khách Hàng Mẫu', 'khachhang.mau@badmibooking.com',
+        N'Khách Hàng Mẫu', 'khachhang.mau@gmail.com',
         'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', '0905333444', 'KHACH_HANG', 'HOAT_DONG',
-        'khachhang.mau@badmibooking.com', 'KHACHHANG.MAU@BADMIBOOKING.COM',
-        'KHACHHANG.MAU@BADMIBOOKING.COM', NEWID(), NEWID()
+        'khachhang.mau@gmail.com', 'KHACHHANG.MAU@GMAIL.COM', 'KHACHHANG.MAU@GMAIL.COM',
+        1, 0, 0,
+        1, 0, CONVERT(NVARCHAR(36), NEWID()), CONVERT(NVARCHAR(36), NEWID()), SYSUTCDATETIME()
     );
 
     SET @KhachHangId = SCOPE_IDENTITY();
-
-    DECLARE @KhachRoleId INT =
-    (
-        SELECT TOP 1 Id
-        FROM dbo.AspNetRoles
-        WHERE NormalizedName = 'KHACH_HANG'
-    );
-
-    IF @KhachRoleId IS NOT NULL
-       AND NOT EXISTS
-       (
-           SELECT 1
-           FROM dbo.AspNetUserRoles
-           WHERE UserId = @KhachHangId AND RoleId = @KhachRoleId
-       )
-    BEGIN
-        INSERT INTO dbo.AspNetUserRoles (UserId, RoleId)
-        VALUES (@KhachHangId, @KhachRoleId);
-    END;
 END;
 
-/* 2.1. DAM BAO CO TAI KHOAN ADMIN */
+IF @KhachRoleId IS NOT NULL
+   AND NOT EXISTS
+   (
+       SELECT 1
+       FROM dbo.AspNetUserRoles
+       WHERE UserId = @KhachHangId AND RoleId = @KhachRoleId
+   )
+BEGIN
+    INSERT INTO dbo.AspNetUserRoles (UserId, RoleId)
+    VALUES (@KhachHangId, @KhachRoleId);
+END;
+
+/* 2.1. DAM BAO CO TAI KHOAN ADMIN (DUNG DUOI @gmail.com & DONG BO VOI 04_create_admin_account.sql) */
 DECLARE @AdminRoleId INT = (SELECT TOP 1 Id FROM dbo.AspNetRoles WHERE NormalizedName = 'ADMIN');
 IF @AdminRoleId IS NULL
 BEGIN
@@ -167,8 +177,9 @@ BEGIN
     SET @AdminRoleId = SCOPE_IDENTITY();
 END;
 
-IF NOT EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'admin@badmi.vn')
+IF NOT EXISTS (SELECT 1 FROM dbo.TAI_KHOAN WHERE Email = 'admin@gmail.com')
 BEGIN
+    -- Mat khau mac dinh: 12345678
     INSERT INTO dbo.TAI_KHOAN
     (
         HoTen, Email, MatKhau, SoDienThoai, VaiTro, TrangThai,
@@ -178,10 +189,10 @@ BEGIN
     )
     VALUES
     (
-        N'Quản Trị Viên Hệ Thống', 'admin@badmi.vn',
-        'AQAAAAIAAYagAAAAEKLzVblZfRxv5B447aUgolnqXrAs1vV75/fv2lGh6wfxxYQeq8DWNZPVZiLZ7VhKeg==', '0905000001', 'ADMIN', 'HOAT_DONG',
-        'admin@badmi.vn', 'ADMIN@BADMI.VN',
-        'ADMIN@BADMI.VN', NEWID(), NEWID(), SYSUTCDATETIME(), 1,
+        N'Quản Trị Viên Hệ Thống', 'admin@gmail.com',
+        'AQAAAAIAAYagAAAAELtEDyt7vVilkcbMR/tDgbLUC4qAX10fE85kUTZWzWQwdOi/glVErSHwzeQFu+KFZg==', '0905000002', 'ADMIN', 'HOAT_DONG',
+        'admin@gmail.com', 'ADMIN@GMAIL.COM',
+        'ADMIN@GMAIL.COM', CONVERT(NVARCHAR(36), NEWID()), CONVERT(NVARCHAR(36), NEWID()), SYSUTCDATETIME(), 1,
         1, 0, 1, 0
     );
 END;
@@ -206,12 +217,9 @@ WHERE r.NormalizedName <> UPPER(tk.VaiTro);
 GO
 
 /* 3. KHAI BAO 22 CO SO, GIO HOAT DONG, SO SAN VA BANG GIA RIENG */
-DECLARE @ChuSanId INT =
-(
-    SELECT TOP 1 MaTK
-    FROM dbo.TAI_KHOAN
-    WHERE VaiTro = 'CHU_SAN'
-    ORDER BY MaTK
+DECLARE @ChuSanId INT = COALESCE(
+    (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE Email = 'chusan.mau@gmail.com'),
+    (SELECT TOP 1 MaTK FROM dbo.TAI_KHOAN WHERE VaiTro = 'CHU_SAN' ORDER BY MaTK)
 );
 
 DECLARE @CoSoMau TABLE
@@ -935,11 +943,11 @@ GO
    SEED MATCHMAKING FLOW — BADMIBOOK
    File này chỉ bổ sung trạng thái và dữ liệu minh họa cho chức năng ghép sân.
    Không tạo lại / cập nhật KHU_VUC, CO_SO_SAN, GIO_HOAT_DONG, SAN.
-   Các bảng và tài khoản cơ bản được tạo bởi schema.sql và seed_data.sql.
+   Các bảng và tài khoản cơ bản được tạo bởi 01_schema_master.sql và 02_seed_master.sql.
    ===================================================================== */
 
 /* DỮ LIỆU MẪU RIÊNG CHO CHỨC NĂNG GHÉP SÂN.
-      Các cơ sở, sân và giờ hoạt động được lấy từ seed_data.sql, không tạo lại. */
+      Các cơ sở, sân và giờ hoạt động được lấy từ phần trên của 02_seed_master.sql, không tạo lại. */
 BEGIN TRY
     BEGIN TRANSACTION;
 
@@ -949,7 +957,7 @@ BEGIN TRY
     WHERE NormalizedName = 'KHACH_HANG';
 
     IF @RoleKhachHangId IS NULL
-        THROW 51100, N'Không tìm thấy role KHACH_HANG. Hãy chạy schema.sql trước.', 1;
+        THROW 51100, N'Không tìm thấy role KHACH_HANG. Hãy chạy 01_schema_master.sql trước.', 1;
 
     DECLARE @DemoUsers TABLE
     (
@@ -1063,7 +1071,7 @@ BEGIN TRY
             CASE WHEN ss.MaSan IS NULL AND EXISTS (
                 SELECT 1 FROM dbo.CO_SO_SAN cs
                 WHERE cs.TenCoSo = ss.TenCoSo
-            ) THEN N'Không tìm thấy sân hoặc tên sân không khớp seed_data.sql' END AS LoiSan
+            ) THEN N'Không tìm thấy sân hoặc tên sân không khớp 02_seed_master.sql' END AS LoiSan
         FROM #SessionSeed ss
         WHERE ss.MaTK IS NULL OR ss.MaSan IS NULL;
 
@@ -1243,7 +1251,5 @@ BEGIN CATCH
     IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
-GO
-
 GO
 

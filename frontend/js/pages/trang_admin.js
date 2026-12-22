@@ -68,7 +68,7 @@ async function initAdminDashboard() {
   const nameEl = document.getElementById('admin-header-name');
   const emailEl = document.getElementById('admin-header-email');
   if (nameEl) nameEl.textContent = user.fullName || user.name || 'Quản Trị Viên';
-  if (emailEl) emailEl.textContent = user.email || 'admin@badmi.vn';
+  if (emailEl) emailEl.textContent = user.email || 'admin@gmail.com';
 
   // Logout handler
   document.getElementById('admin-logout')?.addEventListener('click', async () => {

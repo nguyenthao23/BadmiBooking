@@ -26,8 +26,6 @@ public sealed record PendingRegistration(
     string Role,
     string? PhoneNumber,
     OwnerVenueRegistration? Venue,
-    string Type,
-    int? ExistingUserId,
     DateTimeOffset ExpiresAtUtc,
     int Attempts = 0);
 
@@ -128,15 +126,13 @@ public sealed partial class AuthService(
                 role,
                 phone,
                 request.Venue,
-                "NEW_ACCOUNT",
-                null,
                 clock.OffsetUtcNow.AddMinutes(15));
 
             cache.Set(cacheKey, pending, TimeSpan.FromMinutes(15));
 
             try
             {
-                await resetDelivery.SendRegistrationOtpAsync(email, regOtp, "NEW_ACCOUNT", ct);
+                await resetDelivery.SendRegistrationOtpAsync(email, regOtp, ct);
             }
             catch (OperationCanceledException)
             {
@@ -202,100 +198,60 @@ public sealed partial class AuthService(
         }
 
         // Only consume OTP after DB persistence succeeds so transient mid-flow interruptions can safely retry.
-        if (pending.Type == "LINK_GOOGLE_ACCOUNT")
+        var newUser = new UserAccount
         {
-            var user = await userRepository.FindByIdAsync(pending.ExistingUserId!.Value, ct)
-                ?? throw new NotFoundException("Tài khoản không tồn tại.");
+            FullName = pending.FullName,
+            Email = pending.Email,
+            UserName = pending.Email,
+            NormalizedEmail = normalizedEmail,
+            NormalizedUserName = normalizedEmail,
+            PasswordHash = pending.PasswordHash,
+            Role = pending.Role,
+            PhoneNumber = pending.PhoneNumber,
+            EmailConfirmed = true,
+            Status = "HOAT_DONG",
+            SecurityStamp = Guid.NewGuid().ToString("D"),
+            ConcurrencyStamp = Guid.NewGuid().ToString("D")
+        };
 
-            user.PasswordHash = pending.PasswordHash;
-            user.EmailConfirmed = true;
-            user.SecurityStamp = Guid.NewGuid().ToString("D");
-
-            var issuedToken = jwtTokenService.Create(user.Id, user.FullName, user.Email, user.Role, user.SecurityStamp, request.RememberMe ?? true);
-            await userRepository.UpdatePasswordAndSessionAsync(user.Id, user.PasswordHash, user.SecurityStamp, issuedToken, ct);
-            cache.Remove($"reg_otp_{normalizedEmail}");
-
-            return new AuthResponse(
-                user.Id,
-                user.FullName,
-                user.Email,
-                user.Role,
-                issuedToken.Token,
-                issuedToken.ExpiresAtUtc,
-                true,
-                "Xác thực và gộp mật khẩu vào tài khoản Google thành công!",
-                new
-                {
-                    user = new
-                    {
-                        id = user.Id,
-                        fullName = user.FullName,
-                        email = user.Email,
-                        role = user.Role,
-                        phoneNumber = user.PhoneNumber,
-                        avatarUrl = user.AvatarUrl
-                    },
-                    accessToken = issuedToken.Token,
-                    expiresAt = issuedToken.ExpiresAtUtc.ToString("O")
-                });
-        }
-        else
+        var issuedToken = jwtTokenService.Create(0, newUser.FullName, newUser.Email, newUser.Role, newUser.SecurityStamp, request.RememberMe ?? true);
+        int userId;
+        try
         {
-            var newUser = new UserAccount
-            {
-                FullName = pending.FullName,
-                Email = pending.Email,
-                UserName = pending.Email,
-                NormalizedEmail = normalizedEmail,
-                NormalizedUserName = normalizedEmail,
-                PasswordHash = pending.PasswordHash,
-                Role = pending.Role,
-                PhoneNumber = pending.PhoneNumber,
-                EmailConfirmed = true,
-                Status = "HOAT_DONG",
-                SecurityStamp = Guid.NewGuid().ToString("D"),
-                ConcurrencyStamp = Guid.NewGuid().ToString("D")
-            };
-
-            var issuedToken = jwtTokenService.Create(0, newUser.FullName, newUser.Email, newUser.Role, newUser.SecurityStamp, request.RememberMe ?? true);
-            int userId;
-            try
-            {
-                userId = await userRepository.CreateUserWithRoleAndSessionAsync(newUser, newUser.Role, issuedToken, ct, pending.Venue);
-            }
-            catch (ConflictException)
-            {
-                cache.Remove($"reg_otp_{normalizedEmail}");
-                throw;
-            }
-            cache.Remove($"reg_otp_{normalizedEmail}");
-
-            issuedToken = jwtTokenService.Create(userId, newUser.FullName, newUser.Email, newUser.Role, newUser.SecurityStamp, request.RememberMe ?? true, issuedToken);
-
-            return new AuthResponse(
-                userId,
-                newUser.FullName,
-                newUser.Email,
-                newUser.Role,
-                issuedToken.Token,
-                issuedToken.ExpiresAtUtc,
-                true,
-                "Đăng ký tài khoản thành công!",
-                new
-                {
-                    user = new
-                    {
-                        id = userId,
-                        fullName = newUser.FullName,
-                        email = newUser.Email,
-                        role = newUser.Role,
-                        phoneNumber = newUser.PhoneNumber,
-                        avatarUrl = newUser.AvatarUrl
-                    },
-                    accessToken = issuedToken.Token,
-                    expiresAt = issuedToken.ExpiresAtUtc.ToString("O")
-                });
+            userId = await userRepository.CreateUserWithRoleAndSessionAsync(newUser, newUser.Role, issuedToken, ct, pending.Venue);
         }
+        catch (ConflictException)
+        {
+            cache.Remove($"reg_otp_{normalizedEmail}");
+            throw;
+        }
+        cache.Remove($"reg_otp_{normalizedEmail}");
+
+        issuedToken = jwtTokenService.Create(userId, newUser.FullName, newUser.Email, newUser.Role, newUser.SecurityStamp, request.RememberMe ?? true, issuedToken);
+
+        return new AuthResponse(
+            userId,
+            newUser.FullName,
+            newUser.Email,
+            newUser.Role,
+            issuedToken.Token,
+            issuedToken.ExpiresAtUtc,
+            true,
+            "Đăng ký tài khoản thành công!",
+            new
+            {
+                user = new
+                {
+                    id = userId,
+                    fullName = newUser.FullName,
+                    email = newUser.Email,
+                    role = newUser.Role,
+                    phoneNumber = newUser.PhoneNumber,
+                    avatarUrl = newUser.AvatarUrl
+                },
+                accessToken = issuedToken.Token,
+                expiresAt = issuedToken.ExpiresAtUtc.ToString("O")
+            });
     }
 
     public async Task<ForgotPasswordResponse> ResendRegistrationOtpAsync(ResendRegistrationOtpRequest? request, CancellationToken ct)
@@ -318,7 +274,7 @@ public sealed partial class AuthService(
 
         try
         {
-            await resetDelivery.SendRegistrationOtpAsync(email, newOtp, updatedPending.Type, ct);
+            await resetDelivery.SendRegistrationOtpAsync(email, newOtp, ct);
         }
         catch (Exception ex)
         {

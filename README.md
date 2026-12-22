@@ -161,13 +161,13 @@ Truy cập:
 
 ## Tài Khoản Mẫu Sau Khi Seed
 
-| Vai trò | Email | Nguồn tạo | Ghi chú |
-|:---|:---|:---|:---|
-| **Khách hàng** (`KHACH_HANG`) | `khachhang.mau@badmibooking.com` | `database/02_seed_master.sql` | Tìm kiếm sân, đặt lịch, thanh toán, ghép sân, đánh giá |
-| **Chủ sân** (`CHU_SAN`) | `chusan.mau@badmibooking.com` | `database/02_seed_master.sql` | Quản lý cơ sở, ma trận lịch, duyệt đơn, bảng giá, doanh thu |
-| **Quản trị viên** (`ADMIN`) | `admin@gmail.com` | `database/04_create_admin_account.sql` | Mật khẩu mặc định được ghi chú trong script SQL (`12345678`) |
+| Vai trò | Email | Mật khẩu | Nguồn tạo | Ghi chú |
+|:---|:---|:---|:---|:---|
+| **Khách hàng** (`KHACH_HANG`) | `khachhang.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Tìm kiếm sân, đặt lịch, thanh toán, ghép sân, đánh giá |
+| **Chủ sân** (`CHU_SAN`) | `chusan.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Quản lý 22 cơ sở mẫu, ma trận lịch, duyệt đơn, bảng giá, doanh thu |
+| **Quản trị viên** (`ADMIN`) | `admin@gmail.com` | `12345678` | `database/02_seed_master.sql` / `database/04_create_admin_account.sql` | `EmailConfirmed = 1` · KPI toàn sàn, duyệt hồ sơ pháp lý cơ sở, quản lý người dùng |
 
-*(Có thể tự đăng ký tài khoản mới trực tiếp trên trang `pages/dang_nhap.html`.)*
+> **Lưu ý về xác thực Gmail / OTP**: Các tài khoản mẫu trên đã đúng định dạng `@gmail.com` và được đánh dấu `EmailConfirmed = 1` để đăng nhập trực tiếp bằng email + mật khẩu. Tuy nhiên, đây là địa chỉ Gmail giả lập (không phải hộp thư thật) nên không thể nhận mã OTP thật cho luồng **Quên mật khẩu** hoặc dùng cho **Đăng nhập Google** — khi kiểm thử các luồng đó, hãy tự đăng ký bằng một Gmail thật trên trang `pages/dang_nhap.html`.
 
 ---
 
