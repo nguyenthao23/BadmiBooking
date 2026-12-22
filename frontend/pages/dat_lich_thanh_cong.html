@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt sân thành công - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/badge.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    .success-card {
+      max-width: 540px;
+      margin: var(--s12) auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: var(--s10) var(--s8);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto var(--s6);
+      border: 2px solid #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="site-header__inner">
+        <a href="trang_chu.html" class="site-brand">
+          <img class="brand-logo-image" src="../assets/images/logo.png" alt="BadmiBook">
+        </a>
+        <nav class="site-nav">
+          <a href="trang_chu.html" class="nav-link">Trang chủ</a>
+          <a href="danh_sach_san.html" class="nav-link">Danh sách sân</a>
+          <a href="ghep_san.html" class="nav-link">Ghép sân</a>
+          <a href="lich_dat_cua_toi.html" class="nav-link">Lịch đặt</a>
+        </nav>
+        <div class="header-actions" id="header-actions">
+          <a href="dang_nhap.html" class="btn btn--sm btn--primary">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="app-container">
+      <div class="success-card">
+        <div class="check-circle" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa;">⌛</div>
+        <h1 style="font-size: var(--text-2xl); font-weight: var(--weight-bold); margin-bottom: var(--s2);">Đã tạo giữ chỗ tạm thời</h1>
+        <p style="color: var(--ink-soft); font-size: var(--text-sm); margin-bottom: var(--s6);">Hệ thống đã ghi nhận yêu cầu giữ chỗ. Đơn hiện chưa được thanh toán và chưa được chủ sân xác nhận.</p>
+
+        <div style="background: var(--paper-dim); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); text-align: left; margin-bottom: var(--s8);">
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Mã đặt sân:</span>
+            <strong id="succ-booking-id" style="color: var(--accent);">—</strong>
+          </div>
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Sân:</span>
+            <strong id="succ-court">—</strong>
+          </div>
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Thời gian:</span>
+            <strong id="succ-time">—</strong>
+          </div>
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Tổng tiền do máy chủ tính:</span>
+            <strong id="succ-price" style="color: var(--ink); font-weight: 700;">—</strong>
+          </div>
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Trạng thái đặt:</span>
+            <strong id="succ-booking-status" style="color:#b45309;">Chờ xử lý</strong>
+          </div>
+          <div class="flex justify-between mb-2" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Thanh toán:</span>
+            <strong id="succ-payment-status" style="color:#b45309;">Chưa thanh toán</strong>
+          </div>
+          <div class="flex justify-between" style="font-size: var(--text-sm);">
+            <span style="color: var(--ink-soft);">Hết hạn giữ chỗ:</span>
+            <strong id="succ-hold-expiry">—</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <button type="button" id="succ-pay-vnpay" class="btn btn--primary btn--full btn--lg" style="display:none;">Thanh toán qua VNPAY</button>
+          <a href="lich_dat_cua_toi.html" class="btn btn--primary btn--full btn--lg">
+            Xem lịch đặt của tôi
+          </a>
+          <a href="trang_chu.html" class="btn btn--ghost btn--full">
+            Trở về trang chủ
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initNav } from '../js/components/nav.js';
+    import { formatDate, formatTime, formatCurrency } from '../js/utils/format.js';
+    import { fetchBookingById, initializePayment } from '../js/services/api.js';
+    import { showAlertModal } from '../js/components/modal.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initNav();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      let booking = null;
+      if (id) {
+        try { const response = await fetchBookingById(id); booking = response?.data || response; }
+        catch (_) { /* Fall back to the server response stored immediately after creation. */ }
+      }
+      if (!booking) {
+        try { booking = JSON.parse(sessionStorage.getItem('badmi_last_booking_success') || 'null'); }
+        catch (_) { booking = null; }
+      }
+      if (!booking) {
+        document.getElementById('succ-booking-id').textContent = 'Không tìm thấy dữ liệu';
+        return;
+      }
+      document.getElementById('succ-booking-id').textContent = booking.code || booking.bookingCode || booking.MaDatCode || booking.bookingId || booking.id || '—';
+      document.getElementById('succ-court').textContent = `${booking.venueName || booking.TenCoSo || ''} – ${booking.courtName || booking.TenSan || ''}`;
+      document.getElementById('succ-time').textContent = `${formatDate(booking.useDate || booking.NgaySuDung)} (${formatTime(booking.startTime || booking.GioBatDau)} – ${formatTime(booking.endTime || booking.GioKetThuc)})`;
+      document.getElementById('succ-price').textContent = formatCurrency(booking.totalAmount ?? booking.TongTien ?? 0);
+      const bookingState = booking.status || booking.TrangThai || 'CHO_XAC_NHAN';
+      const paymentState = booking.paymentStatus || booking.TrangThaiThanhToan || 'CHUA_THANH_TOAN';
+      const paymentLabels = {
+        CHUA_THANH_TOAN: 'Chưa thanh toán', DANG_THANH_TOAN: 'Đang kết nối VNPAY',
+        DA_THANH_TOAN: 'Đã thanh toán', THANH_TOAN_THAT_BAI: 'Thanh toán thất bại',
+        THAT_BAI: 'Thanh toán thất bại', TU_CHOI: 'Giao dịch bị từ chối', DA_HOAN_TIEN: 'Đã hoàn tiền'
+      };
+
+      let unifiedLabel = 'Đang giữ chỗ (Chờ thanh toán)';
+      if (['DA_HUY', 'TU_CHOI', 'HET_HAN'].includes(bookingState)) {
+        unifiedLabel = 'Đã hủy';
+      } else if (bookingState === 'DA_HOAN_THANH') {
+        unifiedLabel = 'Đã hoàn thành';
+      } else if (bookingState === 'DA_XAC_NHAN') {
+        unifiedLabel = 'Đã xác nhận';
+      } else if (paymentState === 'DA_THANH_TOAN') {
+        unifiedLabel = 'Chờ xác nhận (Đã thanh toán, đợi chủ sân duyệt)';
+      }
+
+      document.getElementById('succ-booking-status').textContent = unifiedLabel;
+      document.getElementById('succ-payment-status').textContent = paymentLabels[paymentState] || paymentState;
+      const expiry = booking.holdExpiresAt || booking.HetHanGiuCho;
+      document.getElementById('succ-hold-expiry').textContent = expiry ? new Date(expiry).toLocaleString('vi-VN') : 'Không còn hạn giữ chỗ';
+
+      const bookingId = Number(booking.bookingId || booking.id || booking.MaDat || id);
+      const payButton = document.getElementById('succ-pay-vnpay');
+      const canPay = bookingId > 0
+        && !['DA_THANH_TOAN','CHO_HOAN_TIEN','HOAN_MOT_PHAN','DA_HOAN_TIEN'].includes(String(paymentState).toUpperCase())
+        && !['DA_HUY','TU_CHOI','HET_HAN','DA_HOAN_THANH'].includes(String(bookingState).toUpperCase());
+      if (canPay) {
+        payButton.style.display = 'block';
+        payButton.addEventListener('click', async () => {
+          payButton.disabled = true;
+          payButton.textContent = 'Đang kết nối VNPAY…';
+          try {
+            const payResponse = await initializePayment({
+              bookingId,
+              idempotencyKey: `badmi-retry-${bookingId}-${Date.now()}`,
+              bankCode: 'NCB'
+            });
+            const paymentData = payResponse?.data || payResponse;
+            if (!paymentData?.paymentUrl) throw new Error('Không nhận được liên kết thanh toán.');
+            window.location.assign(paymentData.paymentUrl);
+          } catch (error) {
+            await showAlertModal({
+              title: 'Lỗi khởi tạo thanh toán',
+              message: error.message || 'Không thể khởi tạo thanh toán qua VNPAY.',
+              icon: 'error'
+            });
+            payButton.disabled = false;
+            payButton.textContent = 'Thử thanh toán lại qua VNPAY';
+          }
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>
+

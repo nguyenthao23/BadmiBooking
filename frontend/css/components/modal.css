@@ -1,0 +1,166 @@
+/* Modal Dialog Component */
+dialog.modal {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  max-width: 520px;
+  max-height: 90vh;
+  max-height: calc(100dvh - 32px);
+  width: calc(100% - 32px);
+  margin: auto;
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+
+dialog.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.modal > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+dialog.modal::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.modal__header {
+  flex-shrink: 0;
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--ink);
+}
+
+.modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.modal__close:hover {
+  background-color: var(--paper-hover, #f1f5f9);
+  color: var(--ink, #0f172a);
+}
+
+.modal__close:active {
+  transform: scale(0.92);
+}
+
+.modal__close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.modal__close .material-symbols-outlined {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Fallback for modal close buttons using .btn */
+.modal__header .btn[data-modal-close].btn--ghost,
+.modal__header .btn[data-modal-close].btn--sm {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.modal__header .btn[data-modal-close].btn--ghost:hover,
+.modal__header .btn[data-modal-close].btn--sm:hover {
+  background-color: var(--paper-hover);
+  color: var(--ink);
+}
+
+.modal__body {
+  padding: var(--s6);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal__actions {
+  flex-shrink: 0;
+  padding: var(--s4) var(--s6);
+  border-top: 1px solid var(--line);
+  background-color: var(--paper-dim);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s3);
+}
+
+/* Modal Confirm & Action Dialogs */
+dialog.modal.modal-confirm-dialog {
+  max-width: 480px;
+  width: calc(100% - 32px);
+  border-radius: var(--radius-lg, 14px);
+  border: 1px solid var(--line-strong, #cbd5e1);
+  box-shadow: var(--shadow-overlay);
+}
+
+.confirm-modal-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.confirm-modal-note-box {
+  border-radius: var(--radius, 10px);
+  padding: 12px 14px;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.confirm-modal-note-box--danger {
+  background: var(--danger-bg, #fef2f2);
+  border: 1px solid #fee2e2;
+  color: var(--danger-ink, #991b1b);
+}
+
+.confirm-modal-note-box--info {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  color: #1e40af;
+}
+

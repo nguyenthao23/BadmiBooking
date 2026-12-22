@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badmi Booking - Đặt sân cầu lông trực tuyến Đà Nẵng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/field.css">
+  <link rel="stylesheet" href="../css/components/card.css">
+  <link rel="stylesheet" href="../css/components/badge.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    /* Hero Banner matching Mockup */
+    .hero {
+      background: #0755a6 url('../assets/images/Banner.png') center 48% / cover no-repeat;
+      color: #ffffff;
+      padding: 46px 0 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-container-relative {
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-text-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .hero__title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero__subtitle {
+      font-size: 1.05rem;
+      color: #e0f2fe;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+
+    .hero-search-pill {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 9999px;
+      padding: 5px 6px 5px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      max-width: 580px;
+      margin-bottom: 0;
+      transition: box-shadow 160ms ease;
+    }
+    .hero-search-pill:focus-within {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 0 3px rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-search-pin {
+      color: #64748b;
+      font-size: 22px;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-search-pill input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14.5px;
+      color: #0f172a;
+      outline: none !important;
+      box-shadow: none !important;
+      padding: 8px 0;
+    }
+    .hero-search-pill input:focus,
+    .hero-search-pill input:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .hero-search-pill input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hero-search-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 9px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms ease;
+      flex-shrink: 0;
+    }
+    .hero-search-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 140ms ease;
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+
+    .filter-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .filter-pill.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Section Header Modern */
+    .section-header-modern {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 36px;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .area-filter-control { position: relative; display: inline-flex; align-items: center; }
+    .area-filter-trigger {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+      padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 9999px;
+      background: #fff; color: #0f172a; font: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: background 140ms ease, border-color 140ms ease;
+    }
+    .area-filter-trigger:hover, .area-filter-trigger[aria-expanded="true"] { background: #eff6ff; border-color: var(--accent); }
+    .area-filter-panel {
+      position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; width: min(320px, calc(100vw - 40px));
+      padding: 12px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff;
+      box-shadow: 0 14px 35px rgba(15,23,42,.16);
+    }
+    .area-filter-panel[hidden] { display: none; }
+    .area-filter-panel .filter-pills { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+    .area-filter-panel .filter-pill {
+      justify-content: flex-start; width: 100%; padding: 9px 11px; border-radius: 9px;
+      color: #334155; background: #fff; border: 1px solid transparent; backdrop-filter: none;
+    }
+    .area-filter-panel .filter-pill:hover { background: #f1f5f9; }
+    .area-filter-panel .filter-pill.active { color: var(--accent); background: #eff6ff; border-color: #bfdbfe; box-shadow: none; }
+    @media (max-width: 640px) {
+      .section-header-modern { align-items: flex-start; }
+      .section-title-wrap { flex-wrap: wrap; }
+      .area-filter-control { margin-left: 56px; }
+      .section-header-modern > a { margin-left: auto; }
+    }
+
+    .section-medal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-main-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .section-sub-title {
+      font-size: 13.5px;
+      color: #64748b;
+      margin: 3px 0 0;
+    }
+
+    .btn-view-all-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 140ms ease;
+    }
+
+    .btn-view-all-pill:hover {
+      background: #bae6fd;
+      text-decoration: none;
+    }
+
+    .banner-callout {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 48px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 768px) {
+      .banner-callout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header (Modern White Nav Restored from Mockup) -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="site-header__inner">
+        <!-- Brand Logo -->
+        <a href="trang_chu.html" class="site-brand">
+          <img class="brand-logo-image" src="../assets/images/logo.png" alt="BadmiBook">
+        </a>
+
+        <!-- Center Pill Navigation -->
+        <nav class="site-nav">
+          <a href="trang_chu.html" class="nav-pill active" aria-current="page">
+            <span class="material-symbols-outlined nav-pill-icon">home</span>
+            <span>Trang chủ</span>
+          </a>
+          <a href="danh_sach_san.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">calendar_today</span>
+            <span>Đặt sân</span>
+          </a>
+          <a href="lich_dat_cua_toi.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">event_note</span>
+            <span>Lịch đặt</span>
+          </a>
+          <a href="ghep_san.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">groups</span>
+            <span>Ghép cặp</span>
+          </a>
+          <a href="ghep_san.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">local_offer</span>
+            <span>Ưu đãi</span>
+          </a>
+        </nav>
+
+        <!-- Right Header Actions (Rendered dynamically by nav.js) -->
+        <div class="header-actions" id="header-actions">
+          <button type="button" class="nav-icon-btn" title="Thông báo">
+            <span class="material-symbols-outlined" style="font-size:22px;">notifications</span>
+            <span class="nav-icon-badge"></span>
+          </button>
+          <a href="dang_nhap.html" class="nav-pill" style="padding: 7px 16px;">Đăng nhập</a>
+          <a href="dang_nhap.html#register" class="btn btn--primary btn--sm" style="border-radius:9999px; padding: 7px 18px; font-weight:700;">Đăng ký</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="app-container hero-container-relative">
+      <div class="hero-text-content">
+        <h1 class="hero__title">Đặt sân cầu lông trực tuyến tại</h1>
+        <h1 class="hero__title"> Đà Nẵng</h1>
+        <p class="hero__subtitle">Tìm kiếm sân gần bạn, kiểm tra lịch trống theo thời gian thực và giữ chỗ nhanh chóng.</p>
+
+        <!-- Search Input Pill -->
+        <form class="hero-search-pill" id="form-search">
+          <span class="material-symbols-outlined hero-search-pin">location_on</span>
+          <input type="text" id="search-keyword" placeholder="Nhập tên sân hoặc đường, phường..." autocomplete="off">
+          <button type="submit" class="hero-search-btn">
+            <span class="material-symbols-outlined" style="font-size:18px;">search</span>
+            <span>Tìm sân</span>
+          </button>
+        </form>
+
+      </div>
+</div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 0; padding-bottom: 48px;">
+    <div class="app-container">
+      <!-- Section Header -->
+      <div class="section-header-modern">
+        <div class="section-title-wrap">
+          <div class="section-medal-icon">
+            <span class="material-symbols-outlined" style="font-size:26px;">military_tech</span>
+          </div>
+          <div>
+            <h2 class="section-main-title">CƠ SỞ SÂN NỔI BẬT</h2>
+          </div>
+          <div class="area-filter-control">
+            <button type="button" class="area-filter-trigger" id="area-filter-toggle" aria-expanded="false" aria-controls="area-filter-panel">
+              <span class="material-symbols-outlined" style="font-size:18px;">filter_list</span>
+              <span>Bộ lọc</span>
+              <span class="material-symbols-outlined" style="font-size:17px;">expand_more</span>
+            </button>
+            <div class="area-filter-panel" id="area-filter-panel" hidden>
+              <div class="filter-pills" id="area-filters">
+                <button type="button" class="filter-pill active" data-area-id="">
+                  <span class="material-symbols-outlined" style="font-size:17px;">grid_view</span>
+                  <span>Tất cả khu vực</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="danh_sach_san.html" class="btn-view-all-pill">
+          <span>Xem tất cả sân</span>
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Venue Cards Grid (4 columns) -->
+      <div class="grid grid--4" id="courtGrid">
+        <!-- Rendered dynamically by js/pages/trang_chu.js -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 0; color: var(--ink-soft);">
+          Đang tải dữ liệu sân...
+        </div>
+      </div>
+
+      <!-- Matchmaking Feature Banner -->
+      <div class="banner-callout">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--ink);">Chưa có đủ người chơi?</h3>
+          <p style="margin-bottom: 0; color: var(--ink-soft); font-size: 14px;">Khám phá tính năng Ghép Sân để tìm kiếm bạn bè cùng trình độ tại khu vực của bạn.</p>
+        </div>
+        <a href="ghep_san.html" class="btn btn--primary" style="border-radius: 9999px; padding: 10px 24px; flex-shrink: 0; font-weight: 700;">
+          Tham gia ghép sân
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" style="background:#ffffff; border-top:1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--ink-soft);">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+          <a href="ghep_san.html">Ghép sân</a>
+          <a href="dang_nhap.html">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/trang_chu.js"></script>
+</body>
+</html>

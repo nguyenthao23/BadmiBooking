@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng Quản Trị Hệ Thống - BadmiBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#002d44",
+            "primary-hover": "#001e2f",
+            "primary-light": "#e0f2fe",
+            accent: "#0284c7",
+            "accent-hover": "#0369a1",
+            secondary: "#006c49",
+            "secondary-hover": "#005237",
+            "secondary-light": "#dcfce7",
+            surface: "#ffffff",
+            background: "#f8fafc",
+            line: "#e2e8f0"
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', Inter, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Executive Site Header -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand & Badge -->
+        <div class="flex items-center gap-3">
+          <a href="trang_chu.html" class="flex items-center gap-2 group transition-all" title="Về trang chủ BadmiBook">
+            <img class="h-9 w-auto object-contain transition-transform group-hover:scale-105" src="../assets/images/logo.png" alt="BadmiBook">
+          </a>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+            Quản Trị Hệ Thống
+          </span>
+        </div>
+
+        <!-- Navigation Actions & Profile -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="trang_chu.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary transition-colors py-1.5 px-3 rounded-lg hover:bg-slate-100" title="Mở xem trang khách hàng ở tab mới">
+            <span class="material-symbols-outlined text-base">public</span>
+            <span>Xem trang khách</span>
+          </a>
+
+          <a href="duyet_tai_lieu.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 py-1.5 px-3 rounded-lg transition-all" title="Mở trang thẩm định tài liệu riêng">
+            <span class="material-symbols-outlined text-base text-sky-600">verified</span>
+            <span>Thẩm định tài liệu</span>
+          </a>
+
+          <!-- Admin Profile Chip -->
+          <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shadow-xs">
+              AD
+            </div>
+            <div class="hidden md:flex flex-col text-left">
+              <span class="text-xs font-bold text-slate-900 leading-tight" id="admin-header-name">Quản Trị Viên</span>
+              <span class="text-[11px] text-slate-500 leading-tight" id="admin-header-email">admin@badmi.vn</span>
+            </div>
+          </div>
+
+          <!-- Logout Button -->
+          <button type="button" id="admin-logout" class="p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-all flex items-center gap-1.5 border border-transparent hover:border-rose-200" title="Đăng xuất khỏi quyền Admin">
+            <span class="material-symbols-outlined text-lg text-slate-500 group-hover:text-rose-600">logout</span>
+            <span class="hidden sm:inline">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Hero / Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-1">
+          <a href="trang_chu.html" class="hover:text-primary transition-colors">BadmiBook</a>
+          <span>/</span>
+          <span class="text-slate-700 font-semibold">Cổng Điều Hành Quản Trị</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+          <span>Bảng điều khiển quản trị</span>
+          <span class="material-symbols-outlined text-emerald-600 fill text-2xl" title="Hệ thống xác thực">verified</span>
+        </h1>
+        <p class="text-sm text-slate-600 mt-1">Kiểm duyệt hồ sơ cơ sở sân, thẩm định tài liệu pháp lý và quản trị người dùng toàn hệ thống.</p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="btn-refresh-data" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200/90 shadow-2xs flex items-center gap-2 transition-all cursor-pointer">
+          <span class="material-symbols-outlined text-base text-slate-500" id="refresh-icon">refresh</span>
+          <span>Làm mới dữ liệu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 KPI Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+      <!-- Card 1: Active Venues -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-1">Cơ sở hoạt động</span>
+          <div class="text-3xl font-black text-slate-900 leading-none tracking-tight" id="stat-venues">—</div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 mt-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Đang mở cửa đón khách
+          </span>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-inner">
+          <span class="material-symbols-outlined text-2xl">storefront</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Pending Applications (Highlighted) -->
+      <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between relative overflow-hidden bg-gradient-to-br from-white to-amber-50/30">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-800 block mb-1">Hồ sơ chờ duyệt</span>
+          <div class="text-3xl font-black text-amber-600 leading-none tracking-tight" id="stat-pending">—</div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 mt-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span> Cần thẩm định & kiểm tra
+          </span>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-inner">
+          <span class="material-symbols-outlined text-2xl">pending_actions</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Users -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-1">Tổng người dùng</span>
+          <div class="text-3xl font-black text-slate-900 leading-none tracking-tight" id="stat-users">—</div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 mt-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> Khách hàng & Chủ sân
+          </span>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shadow-inner">
+          <span class="material-symbols-outlined text-2xl">group</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Monthly Bookings -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block mb-1">Lượt đặt trong tháng</span>
+          <div class="text-3xl font-black text-primary leading-none tracking-tight" id="stat-bookings">—</div>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 mt-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Giao dịch sân thành công
+          </span>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-inner">
+          <span class="material-symbols-outlined text-2xl">calendar_month</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management Section Container -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+      
+      <!-- Tabs & Toolbar Header -->
+      <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
+        <!-- Modern Segmented Tabs -->
+        <div class="flex items-center gap-2 p-1 rounded-xl bg-slate-100 w-fit" role="tablist">
+          <button type="button" class="admin-tab active px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer bg-white text-primary shadow-xs" data-tab="tab-venues">
+            <span class="material-symbols-outlined text-base">domain_verification</span>
+            <span>Phê duyệt cơ sở</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800" id="badge-pending-count">0</span>
+          </button>
+          <button type="button" class="admin-tab px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900" data-tab="tab-users">
+            <span class="material-symbols-outlined text-base">manage_accounts</span>
+            <span>Quản lý tài khoản</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700" id="badge-users-count">0</span>
+          </button>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="flex items-center gap-3 flex-1 md:max-w-md justify-end">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+            <input type="text" id="admin-search-input" placeholder="Tìm tên cơ sở, chủ sân, SĐT..." class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:ring-2 focus:ring-accent/20 focus:border-accent bg-slate-50 focus:bg-white transition-all">
+          </div>
+          <select id="admin-status-filter" class="py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-accent/20 focus:border-accent bg-slate-50 focus:bg-white transition-all">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="CHO_DUYET" selected>Chờ duyệt hồ sơ</option>
+            <option value="DA_DUYET">Đã duyệt (Hoạt động)</option>
+            <option value="TAM_NGUNG">Tạm ngừng</option>
+            <option value="TU_CHOI">Bị từ chối</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tab 1: Venues Table -->
+      <div class="tab-pane active" id="tab-venues">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Tên cơ sở</th>
+                <th class="py-3.5 px-4">Khu vực</th>
+                <th class="py-3.5 px-4">Chủ sân & SĐT</th>
+                <th class="py-3.5 px-4">Ngày nộp</th>
+                <th class="py-3.5 px-4 text-center">Trạng thái duyệt</th>
+                <th class="py-3.5 px-5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-venues-tbody" class="divide-y divide-slate-100 text-xs">
+              <!-- Rendered dynamically -->
+              <tr>
+                <td colspan="6" class="py-12 text-center text-slate-400">
+                  <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl animate-spin text-slate-300">sync</span>
+                    <span>Đang tải danh sách cơ sở...</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Users Table -->
+      <div class="tab-pane hidden" id="tab-users">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Người dùng</th>
+                <th class="py-3.5 px-4">Email</th>
+                <th class="py-3.5 px-4">Số điện thoại</th>
+                <th class="py-3.5 px-4">Vai trò</th>
+                <th class="py-3.5 px-4 text-center">Trạng thái</th>
+                <th class="py-3.5 px-5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-slate-100 text-xs">
+              <!-- Rendered dynamically -->
+              <tr>
+                <td colspan="6" class="py-12 text-center text-slate-400">
+                  <div class="flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-4xl animate-spin text-slate-300">sync</span>
+                    <span>Đang tải danh sách tài khoản...</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modern Site Footer -->
+  <footer class="bg-white border-t border-slate-200/90 py-6 mt-12 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-700">BadmiBook Executive</span>
+        <span>•</span>
+        <span>Cổng điều hành dành cho Quản trị viên hệ thống</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="trang_chu.html" class="hover:text-primary transition-colors">Trang chủ</a>
+        <a href="danh_sach_san.html" class="hover:text-primary transition-colors">Danh sách sân</a>
+        <a href="duyet_tai_lieu.html" class="hover:text-primary transition-colors">Thẩm định tài liệu</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: XEM CHI TIẾT CƠ SỞ & THẨM ĐỊNH TÀI LIỆU PHÁP LÝ (State-of-the-Art) -->
+  <!-- ========================================================================= -->
+  <div id="venue-detail-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeVenueModal()">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in duration-200" onclick="event.stopPropagation()">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-200 flex items-start justify-between bg-slate-50/70">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-primary text-white flex items-center justify-center shadow-xs">
+            <span class="material-symbols-outlined text-2xl">domain</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-lg font-bold text-slate-900" id="modal-venue-name">Chi tiết cơ sở sân</h2>
+              <span id="modal-venue-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Chờ duyệt</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5" id="modal-venue-subtitle">
+              <span class="material-symbols-outlined text-sm">location_on</span>
+              <span id="modal-venue-address">Địa chỉ cơ sở</span>
+            </p>
+          </div>
+        </div>
+        <button type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors" onclick="closeVenueModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
+        
+        <!-- Summary Info Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Chủ sân đại diện</span>
+            <div class="font-bold text-slate-900 text-sm" id="modal-owner-name">—</div>
+            <div class="text-slate-500 mt-1 flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">phone</span>
+              <span id="modal-owner-phone">—</span>
+            </div>
+            <div class="text-slate-500 flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">mail</span>
+              <span id="modal-owner-email">—</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Khu vực & Vị trí</span>
+            <div class="font-bold text-slate-900 text-sm" id="modal-area-name">—</div>
+            <div class="text-slate-500 mt-1 line-clamp-2" id="modal-detail-address">—</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Quy mô hoạt động</span>
+            <div class="font-bold text-slate-900 text-sm" id="modal-court-count">0 Sân cầu lông</div>
+            <div class="text-slate-500 mt-1" id="modal-operating-hours-summary">Mở cửa theo tuần</div>
+          </div>
+        </div>
+
+        <!-- Description if any -->
+        <div id="modal-desc-container" class="hidden bg-sky-50/50 rounded-xl p-3.5 border border-sky-100 text-slate-700">
+          <span class="font-bold text-sky-900 block mb-0.5">Giới thiệu cơ sở:</span>
+          <p id="modal-desc-text" class="italic"></p>
+        </div>
+
+        <!-- SECTION: HỒ SƠ TÀI LIỆU PHÁP LÝ (Trọng tâm) -->
+        <div class="border-t border-slate-200 pt-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">folder_shared</span>
+              </span>
+              <h3 class="text-sm font-bold text-slate-900">Hồ sơ tài liệu pháp lý & Giấy tờ thẩm định</h3>
+            </div>
+            <span id="modal-docs-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">0 tệp đính kèm</span>
+          </div>
+
+          <div id="modal-docs-list" class="space-y-3">
+            <!-- Rendered dynamically -->
+            <div class="text-center py-6 text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+              Đang tải danh sách tài liệu...
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION: DANH SÁCH SÂN & BẢNG GIÁ -->
+        <div class="border-t border-slate-200 pt-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-lg">sports_tennis</span>
+            </span>
+            <h3 class="text-sm font-bold text-slate-900">Danh sách các sân trực thuộc</h3>
+          </div>
+          <div id="modal-courts-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- SECTION: LỊCH SỬ XỬ LÝ / AUDIT LOG -->
+        <div class="border-t border-slate-200 pt-5" id="modal-history-section">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">
+              <span class="material-symbols-outlined text-lg">history</span>
+            </span>
+            <h3 class="text-sm font-bold text-slate-900">Lịch sử xét duyệt cơ sở</h3>
+          </div>
+          <div id="modal-history-list" class="space-y-2 text-xs">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Action Bar -->
+      <div class="p-4 px-6 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        <div class="text-[11px] text-slate-500 font-medium" id="modal-footer-notice">
+          Mọi quyết định phê duyệt đều được lưu nhật ký hệ thống.
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-200 transition-all cursor-pointer" onclick="closeVenueModal()">
+            Đóng
+          </button>
+          
+          <div id="modal-action-buttons" class="flex items-center gap-2">
+            <!-- Dynamic Approve / Reject Buttons -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: XÁC NHẬN PHÊ DUYỆT CƠ SỞ (Executive Modern Popup Dialog)          -->
+  <!-- ========================================================================= -->
+  <div id="approve-venue-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeApproveModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200/90 animate-in fade-in zoom-in duration-200 relative overflow-hidden" onclick="event.stopPropagation()">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600"></div>
+
+      <div class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100 mt-1">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100/90 flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-2xl font-bold">verified</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Phê duyệt cơ sở hoạt động</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Xác nhận cấp phép công khai trên BadmiBook</p>
+        </div>
+        <button type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer" onclick="closeApproveModal()" title="Đóng">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      
+      <div class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="approve-venue-id">
+        <p class="text-slate-600 leading-relaxed">
+          Bạn có chắc chắn muốn phê duyệt hồ sơ và cho phép cơ sở sau đây đi vào hoạt động chính thức?
+        </p>
+
+        <!-- Highlight Card -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-emerald-700 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="material-symbols-outlined text-xl">stadium</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Cơ sở đăng ký</div>
+            <div id="approve-modal-venue-name" class="font-bold text-slate-900 text-xs sm:text-sm truncate">Sân Cầu Lông</div>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Sẵn sàng
+          </span>
+        </div>
+
+        <!-- Note banner -->
+        <div class="text-[11px] text-emerald-800 bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 flex items-start gap-2.5 leading-relaxed">
+          <span class="material-symbols-outlined text-emerald-600 text-base shrink-0 mt-0.5">task_alt</span>
+          <span>Sau khi phê duyệt, cơ sở sẽ chuyển sang trạng thái <strong>Hoạt động</strong> và mở đặt lịch công khai cho khách hàng.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-5 pt-3.5 border-t border-slate-100">
+        <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors" onclick="closeApproveModal()">Hủy bỏ</button>
+        <button type="button" id="btn-confirm-approve-venue" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 flex items-center gap-1.5 cursor-pointer transition-all active:scale-[0.98]">
+          <span class="material-symbols-outlined text-base">check</span>
+          <span id="btn-confirm-approve-text">Xác nhận phê duyệt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: HỘP THOẠI XÁC NHẬN HÀNH ĐỘNG HỆ THỐNG                              -->
+  <!-- ========================================================================= -->
+  <div id="confirm-action-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeActionModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200/90 animate-in fade-in zoom-in duration-200 relative overflow-hidden" onclick="event.stopPropagation()">
+      <div id="action-modal-top-accent" class="absolute top-0 left-0 right-0 h-1.5 bg-primary"></div>
+      
+      <div class="flex items-start gap-3.5 pb-3.5 border-b border-slate-100 mt-1">
+        <div id="action-modal-icon-box" class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100/90 flex items-center justify-center shrink-0 shadow-xs">
+          <span id="action-modal-icon" class="material-symbols-outlined text-2xl font-bold">help_outline</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 id="action-modal-title" class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Xác nhận thao tác</h3>
+          <p id="action-modal-subtitle" class="text-[11px] text-slate-500 mt-0.5">Vui lòng kiểm tra kỹ trước khi xác nhận</p>
+        </div>
+        <button type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer" onclick="closeActionModal()" title="Đóng">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      
+      <div class="mt-4 space-y-3 text-xs">
+        <p id="action-modal-message" class="text-slate-600 leading-relaxed"></p>
+
+        <div id="action-modal-detail-card" class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3 hidden">
+          <div id="action-modal-detail-icon" class="w-9 h-9 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="material-symbols-outlined text-lg">info</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="action-modal-detail-label" class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Đối tượng</div>
+            <div id="action-modal-detail-text" class="font-bold text-slate-900 text-xs truncate"></div>
+          </div>
+        </div>
+
+        <div id="action-modal-input-container" class="space-y-1.5 hidden">
+          <label id="action-modal-input-label" class="block font-semibold text-slate-700 text-xs">Lý do thực hiện</label>
+          <input type="text" id="action-modal-input" class="w-full p-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary bg-slate-50 focus:bg-white" placeholder="Nhập lý do...">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-5 pt-3.5 border-t border-slate-100">
+        <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors" onclick="closeActionModal()">Hủy bỏ</button>
+        <button type="button" id="btn-action-modal-confirm" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-primary hover:bg-primary-hover shadow-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-[0.98]">
+          <span id="action-modal-confirm-icon" class="material-symbols-outlined text-base">check</span>
+          <span id="action-modal-confirm-text">Xác nhận</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: NHẬP LÝ DO TỪ CHỐI HỒ SƠ (Professional Dialog instead of prompt)   -->
+  <!-- ========================================================================= -->
+  <div id="reject-venue-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeRejectModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-200" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <span class="material-symbols-outlined text-2xl">cancel</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm">Từ chối hồ sơ cơ sở</h3>
+          <p class="text-[11px] text-slate-500" id="reject-modal-venue-name">Nhập lý do gửi đến chủ sân</p>
+        </div>
+      </div>
+      
+      <div class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="reject-venue-id">
+        <label class="block font-semibold text-slate-700">Lý do từ chối hồ sơ <span class="text-rose-600">*</span></label>
+        <textarea id="reject-reason-input" rows="3" class="w-full p-3 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 bg-slate-50 focus:bg-white" placeholder="Ví dụ: Thiếu giấy phép kinh doanh hợp lệ, địa chỉ sân không chính xác, hoặc cần bổ sung giấy tờ PCCC..."></textarea>
+        
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] text-slate-400">Gợi ý nhanh:</span>
+          <button type="button" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 cursor-pointer" onclick="setRejectReason('Thiếu giấy chứng nhận đăng ký kinh doanh')">Thiếu ĐKKD</button>
+          <button type="button" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 cursor-pointer" onclick="setRejectReason('Cần bổ sung chứng nhận phòng cháy chữa cháy (PCCC)')">Thiếu PCCC</button>
+          <button type="button" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 cursor-pointer" onclick="setRejectReason('Thông tin địa chỉ và số điện thoại liên hệ không hợp lệ')">Sai thông tin</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-5 pt-3 border-t border-slate-100">
+        <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer" onclick="closeRejectModal()">Hủy</button>
+        <button type="button" id="btn-confirm-reject-venue" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-xs flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-base">close</span>
+          <span>Xác nhận từ chối</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/trang_admin.js"></script>
+</body>
+</html>

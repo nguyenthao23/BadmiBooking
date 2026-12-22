@@ -1,0 +1,402 @@
+/* BadmiBook - Flow khôi phục mật khẩu & sửa chữa */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f7f5;
+  color: #18322b;
+  margin: 0;
+  padding: 20px 16px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 36px 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(24, 50, 43, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e5ebe8;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #17644c;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: opacity 0.2s ease;
+}
+.brand-link:hover {
+  opacity: 0.85;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #18322b;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+}
+
+.instruction-text {
+  font-size: 14px;
+  color: #56695f;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+/* Step container cards */
+.step-section {
+  background: #fbfdfc;
+  border: 1px solid #e2ebe6;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.step-section:focus-within {
+  border-color: #17644c;
+  box-shadow: 0 0 0 3px rgba(23, 100, 76, 0.08);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #17644c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.step-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #18322b;
+  margin: 0;
+}
+
+label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #27473d;
+  margin-bottom: 14px;
+}
+
+label > input,
+.pw-wrap input,
+.input-field,
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input#otp,
+input#new-password,
+input#confirm-password {
+  display: block !important;
+  width: 100% !important;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 11px 14px;
+  border: 1.5px solid #c5d3cd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18322b;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease;
+}
+
+label > input,
+.input-field {
+  margin-top: 6px;
+}
+
+label > input:focus,
+.pw-wrap input:focus,
+.input-field:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  outline: none;
+  border-color: #17644c !important;
+  box-shadow: 0 0 0 3px rgba(23, 100, 76, 0.12) !important;
+}
+
+label > input::placeholder,
+.pw-wrap input::placeholder,
+.input-field::placeholder,
+input::placeholder {
+  color: #7d968b;
+  opacity: 1;
+}
+
+/* Password wrapper with eye icon */
+.pw-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  margin-top: 6px;
+  box-sizing: border-box !important;
+}
+
+.pw-wrap input {
+  margin-top: 0 !important;
+  padding-right: 44px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 6px;
+  box-shadow: none !important;
+  color: #6a8277;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  z-index: 2;
+}
+
+.pw-toggle:hover {
+  color: #17644c;
+  background-color: rgba(23, 100, 76, 0.08) !important;
+}
+
+.pw-toggle:focus {
+  outline: none;
+}
+
+.pw-toggle:focus-visible {
+  outline: 2px solid #17644c;
+  outline-offset: 1px;
+}
+
+/* Buttons */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+button:not(.btn-secondary):not(.pw-toggle),
+.btn-primary {
+  background: #17644c;
+  color: #ffffff;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(23, 100, 76, 0.2);
+}
+button:not(.btn-secondary):not(.pw-toggle):hover,
+.btn-primary:hover {
+  background: #12523e;
+  transform: translateY(-1px);
+}
+button:not(.btn-secondary):not(.pw-toggle):active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #edf3f0;
+  color: #18322b;
+  border: 1px solid #c8d8d1;
+}
+.btn-secondary:hover {
+  background: #e1ebe6;
+  color: #12523e;
+}
+
+button:disabled, .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Links */
+a {
+  color: #17644c;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: #0e4534;
+  text-decoration: underline;
+}
+
+.back-to-login {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Status Alert Message */
+.status {
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: none;
+  white-space: pre-wrap;
+}
+.status.active {
+  display: block;
+}
+.status--info {
+  background: #eef6f1;
+  color: #155742;
+  border: 1px solid #c9e3d4;
+}
+.status--success {
+  background: #eafaf1;
+  color: #155724;
+  border: 1px solid #b8e2c7;
+}
+.status--error {
+  background: #fdf2f2;
+  color: #991b1b;
+  border: 1px solid #f8b4b4;
+}
+
+/* ══════════════════════════════════════════════════════
+   POPUP MODAL COMPONENT (Dành cho thông báo lỗi & gửi lại OTP)
+   ══════════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 30, 24, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 18px;
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 28px 26px 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+  border: 1px solid #e2ebe6;
+  animation: modalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-icon.error {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.modal-icon.success {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.modal-icon.info {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.modal-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #18322b;
+  margin: 0 0 10px 0;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: #56695f;
+  line-height: 1.55;
+  margin: 0 0 24px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.modal-actions .btn {
+  flex: 1;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleUp {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+}

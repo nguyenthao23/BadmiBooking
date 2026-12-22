@@ -1,0 +1,110 @@
+/* Reusable Pagination Component - Badmi Booking Design System */
+
+.pagination-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px 0 16px;
+  width: 100%;
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--line, #e2e8f0);
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 140ms ease;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.pagination__btn:hover:not(:disabled):not(.is-active) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: var(--accent, #0284c7);
+  transform: translateY(-1px);
+}
+
+.pagination__btn.is-active {
+  background: var(--accent, #0284c7);
+  border-color: var(--accent, #0284c7);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+  pointer-events: none;
+}
+
+.pagination__btn:disabled,
+.pagination__btn[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.pagination__btn-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 40px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+.pagination__summary {
+  font-size: 13.5px;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .pagination-container {
+    padding: 24px 0 12px;
+  }
+  .pagination {
+    gap: 4px;
+  }
+  .pagination__btn {
+    min-width: 36px;
+    height: 36px;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 0 8px;
+  }
+  .pagination__ellipsis {
+    min-width: 24px;
+    height: 36px;
+  }
+}

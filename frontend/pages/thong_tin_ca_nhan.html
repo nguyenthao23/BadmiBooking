@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thông tin cá nhân - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/field.css">
+  <link rel="stylesheet" href="../css/components/badge.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    .profile-card {
+      width: 100%;
+      max-width: 100%;
+      margin: var(--s8) 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: var(--s8);
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="site-header__inner">
+        <a href="trang_chu.html" class="site-brand">
+          <img class="brand-logo-image" src="../assets/images/logo.png" alt="BadmiBook">
+        </a>
+        <nav class="site-nav">
+          <a href="trang_chu.html" class="nav-link">Trang chủ</a>
+          <a href="danh_sach_san.html" class="nav-link">Danh sách sân</a>
+          <a href="ghep_san.html" class="nav-link">Ghép sân</a>
+          <a href="lich_dat_cua_toi.html" class="nav-link">Lịch đặt</a>
+        </nav>
+        <div class="header-actions" id="header-actions">
+          <a href="dang_nhap.html" class="btn btn--sm btn--primary">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="app-container">
+      <div class="profile-card">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 style="font-size: var(--text-2xl); font-weight: var(--weight-bold); margin-bottom: 4px;">Hồ sơ tài khoản</h1>
+          </div>
+          <span class="badge badge--accent" id="profile-role">Khách hàng</span>
+        </div>
+
+        <form id="form-profile">
+          <section style="display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--line);border-radius:12px;margin-bottom:var(--s6);flex-wrap:wrap;">
+            <img id="profile-avatar-preview" src="../assets/images/avatar.png" alt="Ảnh đại diện" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--line);">
+            <div style="flex:1;min-width:220px;">
+              <strong style="display:block;margin-bottom:6px;">Ảnh đại diện</strong>
+              <input type="file" id="profile-avatar-file" accept="image/png,image/jpeg,image/webp" class="field__input">
+              <small style="display:block;color:var(--ink-muted);margin-top:5px;">JPG, PNG hoặc WebP; tối đa 2 MB. Ảnh sẽ được lưu trên máy chủ.</small>
+            </div>
+          </section>
+          <div class="field">
+            <label class="field__label" for="prof-name">Họ và tên</label>
+            <input type="text" class="field__input" id="prof-name" required>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="prof-email">Email</label>
+            <input type="email" class="field__input" id="prof-email" readonly style="background-color: var(--paper-dim); color: var(--ink-muted);">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="prof-phone">Số điện thoại</label>
+            <input type="tel" class="field__input" id="prof-phone" placeholder="Nhập 10 số (VD: 0912345678)" maxlength="10" inputmode="numeric" pattern="^0(3|5|7|8|9)[0-9]{8}$" autocomplete="tel">
+            <div id="prof-phone-hint" style="font-size: 12px; color: var(--ink-muted); margin-top: 5px;">
+              Số điện thoại được lưu lại để tự động sử dụng khi mở phiên ghép hoặc đăng ký ghép sân, giúp các thành viên liên hệ trao đổi khi được duyệt.
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4" style="border-top: 1px solid var(--line); margin-top: var(--s6);">
+            <a href="doi_pass.html" class="btn btn--ghost">Đổi mật khẩu</a>
+            <button type="submit" class="btn btn--primary" id="btn-save-profile">Lưu thay đổi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/thong_tin_ca_nhan.js"></script>
+</body>
+</html>
+
+

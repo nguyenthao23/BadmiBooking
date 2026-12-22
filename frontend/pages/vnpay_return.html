@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kết quả thanh toán VNPAY - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    .payment-result-card{max-width:560px;margin:var(--s12) auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--s10) var(--s8);text-align:center;box-shadow:var(--shadow-sm)}
+    .payment-result-icon{width:68px;height:68px;border-radius:50%;margin:0 auto var(--s5);display:flex;align-items:center;justify-content:center;font-size:32px;background:var(--paper-dim);color:var(--ink-soft)}
+    .payment-result-detail{background:var(--paper-dim);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);text-align:left;margin:var(--s6) 0}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="app-container"><div class="site-header__inner">
+    <a href="trang_chu.html" class="site-brand"><img class="brand-logo-image" src="../assets/images/logo.png" alt="Badmi Booking"></a>
+    <nav class="site-nav"><a href="trang_chu.html" class="nav-link">Trang chủ</a><a href="danh_sach_san.html" class="nav-link">Danh sách sân</a><a href="ghep_san.html" class="nav-link">Ghép sân</a><a href="lich_dat_cua_toi.html" class="nav-link">Lịch đặt</a></nav>
+    <div class="header-actions" id="header-actions"><a href="dang_nhap.html" class="btn btn--sm btn--primary">Đăng nhập</a></div>
+  </div></div></header>
+  <main class="main-content"><div class="app-container">
+    <section class="payment-result-card">
+      <div class="payment-result-icon" id="payment-icon">…</div>
+      <h1 id="payment-title" style="font-size:var(--text-2xl);font-weight:var(--weight-bold);margin-bottom:var(--s2);">Đang kiểm tra giao dịch</h1>
+      <p id="payment-message" style="color:var(--ink-soft);font-size:var(--text-sm);">Hệ thống đang đối chiếu kết quả thanh toán từ VNPAY. Vui lòng không đóng trang.</p>
+      <div class="payment-result-detail">
+        <div class="flex justify-between mb-2" style="font-size:var(--text-sm);"><span style="color:var(--ink-soft);">Mã tham chiếu:</span><strong id="payment-reference">—</strong></div>
+        <div class="flex justify-between mb-2" style="font-size:var(--text-sm);"><span style="color:var(--ink-soft);">Số tiền:</span><strong id="payment-amount">—</strong></div>
+        <div class="flex justify-between" style="font-size:var(--text-sm);"><span style="color:var(--ink-soft);">Trạng thái:</span><strong id="payment-status">Đang chờ xác nhận</strong></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button type="button" class="btn btn--primary btn--full btn--lg" id="payment-refresh">Kiểm tra lại trạng thái</button>
+        <a href="lich_dat_cua_toi.html" class="btn btn--outline btn--full">Xem lịch đặt của tôi</a>
+        <a href="trang_chu.html" class="btn btn--ghost btn--full">Trở về trang chủ</a>
+      </div>
+    </section>
+  </div></main>
+  <script type="module">
+    import { initNav } from '../js/components/nav.js';
+    import { getToken } from '../js/services/auth.js';
+    import { fetchPaymentStatusByReference } from '../js/services/api.js';
+    import { formatCurrency } from '../js/utils/format.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initNav();
+      const params = new URLSearchParams(location.search);
+      const reference = params.get('txnRef') || sessionStorage.getItem('badmi_last_vnpay_reference') || '';
+      const callbackValid = params.get('valid') === '1';
+      const title = document.getElementById('payment-title');
+      const message = document.getElementById('payment-message');
+      const icon = document.getElementById('payment-icon');
+      const statusText = document.getElementById('payment-status');
+      const refresh = document.getElementById('payment-refresh');
+      document.getElementById('payment-reference').textContent = reference || 'Không có mã tham chiếu';
+
+      if (!callbackValid || !reference) {
+        icon.textContent = '!';
+        title.textContent = 'Chưa xác minh được kết quả trả về';
+        message.textContent = 'Thông tin chuyển hướng không hợp lệ hoặc thiếu mã giao dịch. Trạng thái thanh toán chỉ được xác nhận sau khi backend nhận IPN hợp lệ từ VNPAY.';
+        statusText.textContent = 'Chưa xác minh';
+        refresh.disabled = true;
+        return;
+      }
+
+      let polling = false;
+      async function checkStatus(showPendingMessage = true) {
+        if (polling) return;
+        polling = true;
+        refresh.disabled = true;
+        refresh.textContent = 'Đang kiểm tra…';
+        try {
+          const response = await fetchPaymentStatusByReference(reference);
+          const data = response?.data || response;
+          const paymentStatus = String(data?.paymentStatus || data?.bookingPaymentStatus || '').toUpperCase();
+          document.getElementById('payment-amount').textContent = formatCurrency(data?.amount || 0);
+          if (paymentStatus === 'DA_THANH_TOAN') {
+            icon.textContent = '✓'; icon.style.background = '#dcfce7'; icon.style.color = '#166534';
+            title.textContent = 'VNPAY đã ghi nhận khoản tiền';
+            const refundIsPending = ['CHO_DUYET','CHO_XU_LY','DANG_XU_LY'].includes(String(data?.refundStatus || '').toUpperCase());
+            const refundIsComplete = String(data?.refundStatus || '').toUpperCase() === 'DA_HOAN_TIEN';
+            if (refundIsPending || refundIsComplete) {
+              title.textContent = refundIsComplete ? 'Khoản tiền đã được hoàn' : 'Đang chờ xử lý hoàn tiền';
+              message.textContent = refundIsComplete
+                ? 'Backend đã ghi nhận việc hoàn tiền cho giao dịch này.'
+                : `VNPAY đã ghi nhận khoản tiền, nhưng backend đã tạo yêu cầu hoàn tiền (${data.refundStatus}). Hệ thống chưa coi lịch/phiên là đã thanh toán hợp lệ.`;
+              refresh.textContent = 'Đã ghi nhận';
+              refresh.disabled = true;
+            } else if (params.get('from') === 'match' || data?.isMatchAllocation) {
+              title.textContent = 'Thanh toán ghép sân thành công!';
+              if (data?.matchSessionStatus === 'CHO_XAC_NHAN') {
+                message.textContent = 'Tất cả thành viên đã thanh toán đủ tiền sân! Phiên ghép sân đang ở trạng thái Chờ chủ sân duyệt.';
+              } else if (data?.matchSessionStatus === 'DA_XAC_NHAN') {
+                message.textContent = 'Tuyệt vời! Phiên ghép sân đã được chủ sân xác nhận chính thức. Sẵn sàng thi đấu!';
+              } else if (data?.matchSessionStatus === 'HET_HAN' || data?.matchSessionStatus === 'DA_HUY') {
+                message.textContent = 'VNPAY đã ghi nhận phần tiền của bạn nhưng phiên ghép không còn hiệu lực. Hệ thống đã tạo yêu cầu xử lý hoàn tiền; vui lòng liên hệ hỗ trợ/theo dõi thông báo.';
+              } else {
+                message.textContent = 'Bạn đã hoàn tất thanh toán phần tiền của mình cho phiên ghép sân. Bạn có thể theo dõi tiến độ các thành viên khác tại trang Ghép sân.';
+              }
+
+              // Thêm dòng thông báo tự động chuyển hướng và nút quay về ghép sân
+              let autoRedirectBox = document.getElementById('match-redirect-note');
+              if (!autoRedirectBox) {
+                autoRedirectBox = document.createElement('div');
+                autoRedirectBox.id = 'match-redirect-note';
+                autoRedirectBox.style.cssText = 'margin: 16px 0 10px 0; padding: 12px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; color: #166534; font-size: 13.5px; font-weight: 600; text-align: center;';
+                document.querySelector('.payment-result-detail').insertAdjacentElement('afterend', autoRedirectBox);
+              }
+              autoRedirectBox.innerHTML = 'Đang tự động chuyển về trang ghép sân sau <span id="countdown-num" style="font-size:16px; font-weight:800; color:#15803d;">3</span> giây...';
+
+              const actionsContainer = document.querySelector('.flex.flex-col.gap-2');
+              if (actionsContainer) {
+                actionsContainer.innerHTML = `
+                  <a href="ghep_san.html?tab=my-sessions&payment=success" class="btn btn--primary btn--full btn--lg" style="background: #16a34a; font-weight: 700;">Quay về trang ghép sân ngay</a>
+                  <a href="trang_chu.html" class="btn btn--ghost btn--full">Trở về trang chủ</a>
+                `;
+              }
+
+              let timeLeft = 3;
+              const countdownInterval = setInterval(() => {
+                timeLeft -= 1;
+                const numEl = document.getElementById('countdown-num');
+                if (numEl) numEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                  clearInterval(countdownInterval);
+                  window.location.href = 'ghep_san.html?tab=my-sessions&payment=success';
+                }
+              }, 1000);
+            } else {
+              message.textContent = data?.bookingStatus === 'HET_HAN' || data?.bookingStatus === 'DA_HUY'
+                ? 'VNPAY đã ghi nhận khoản tiền, nhưng lịch đặt không còn hiệu lực. Hệ thống đã tạo yêu cầu xử lý hoàn tiền; vui lòng theo dõi lịch đặt.'
+                : 'Thanh toán thành công! Đơn đặt sân đang ở trạng thái Chờ xác nhận từ chủ sân. Trong thời gian này, bạn có thể liên hệ chủ sân để dời lịch nếu cần.';
+            }
+            statusText.textContent = refundIsComplete ? 'Đã hoàn tiền' : refundIsPending ? 'Chờ hoàn tiền' : 'Đã thanh toán';
+            refresh.textContent = 'Đã xác nhận';
+            refresh.disabled = true;
+          } else if (['THANH_TOAN_THAT_BAI','THAT_BAI','TU_CHOI'].includes(paymentStatus)) {
+            icon.textContent = '×'; icon.style.background = '#fee2e2'; icon.style.color = '#991b1b';
+            title.textContent = 'Giao dịch không thành công';
+            const isMatch = params.get('from') === 'match' || Boolean(data?.isMatchAllocation);
+            if (isMatch) {
+              message.textContent = 'VNPAY đã trả kết quả không thành công hoặc bạn đã hủy giao dịch. Bạn có thể quay lại trang ghép sân để thử thanh toán lại trong thời hạn cho phép.';
+              const actionsContainer = document.querySelector('.flex.flex-col.gap-2');
+              if (actionsContainer) {
+                actionsContainer.innerHTML = `
+                  <a href="ghep_san.html?tab=my-sessions" class="btn btn--primary btn--full btn--lg">Quay về trang ghép sân</a>
+                  <a href="trang_chu.html" class="btn btn--ghost btn--full">Trở về trang chủ</a>
+                `;
+              }
+            } else {
+              message.textContent = 'VNPAY đã trả kết quả không thành công. Bạn có thể quay lại lịch đặt để kiểm tra và thử thanh toán lại nếu thời gian giữ chỗ còn hiệu lực.';
+            }
+            statusText.textContent = 'Thất bại';
+            refresh.textContent = 'Đã nhận kết quả';
+            refresh.disabled = true;
+          } else {
+            icon.textContent = '…';
+            title.textContent = 'Đang chờ VNPAY xác nhận';
+            message.textContent = showPendingMessage
+              ? 'Giao dịch đã quay về website nhưng IPN có thể đang trên đường xử lý. Trang này chưa kết luận thành công cho đến khi backend xác nhận.'
+              : 'Backend chưa nhận được IPN xác nhận. Bạn có thể kiểm tra lại sau ít phút.';
+            statusText.textContent = 'Đang xử lý';
+            refresh.disabled = false;
+            refresh.textContent = 'Kiểm tra lại trạng thái';
+          }
+        } catch (error) {
+          title.textContent = 'Chưa tra cứu được giao dịch';
+          message.textContent = error.message || 'Không thể kết nối máy chủ. Kiểm tra lại trong mục Lịch đặt của tôi.';
+          statusText.textContent = 'Chưa xác định';
+          refresh.disabled = false;
+          refresh.textContent = 'Thử lại';
+        } finally {
+          polling = false;
+          if (refresh.textContent === 'Đang kiểm tra…') {
+            refresh.disabled = false;
+            refresh.textContent = 'Kiểm tra lại trạng thái';
+          }
+        }
+      }
+
+      refresh.addEventListener('click', () => checkStatus(false));
+      await checkStatus(true);
+      let checks = 0;
+      const poll = async () => {
+        if (checks >= 8 || refresh.disabled) return;
+        checks += 1;
+        await checkStatus(false);
+        if (!refresh.disabled && checks < 8) window.setTimeout(poll, 1800);
+      };
+      if (!refresh.disabled) window.setTimeout(poll, 1800);
+    });
+  </script>
+</body>
+</html>

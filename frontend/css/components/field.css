@@ -1,0 +1,169 @@
+/* Form Fields Component */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+  width: 100%;
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--text-base);
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 10px var(--s3);
+  min-height: 42px;
+  line-height: 1.5;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.field__input:hover,
+.field__select:hover,
+.field__textarea:hover {
+  border-color: var(--ink-soft);
+}
+
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+
+.field__input::placeholder,
+.field__textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.field__input:disabled,
+.field__select:disabled,
+.field__textarea:disabled {
+  background-color: var(--paper-dim);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+/* Custom Select */
+.field__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23475569'%3e%3cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3e%3c/svg%3e");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Textarea */
+.field__textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Error state */
+.field--error .field__input,
+.field--error .field__select,
+.field--error .field__textarea {
+  border-color: var(--danger);
+}
+.field--error .field__input:focus,
+.field--error .field__select:focus,
+.field--error .field__textarea:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+.field__error {
+  font-size: var(--text-xs);
+  color: var(--danger-ink);
+  margin-top: var(--s1);
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+/* Checkbox & Radio */
+.choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.choice input[type="checkbox"],
+.choice input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--paper);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.choice input[type="radio"] {
+  border-radius: var(--radius-full);
+}
+
+.choice input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--paper);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.choice input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  background-color: var(--paper);
+}
+
+.choice input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.choice input:checked::before {
+  transform: scale(1);
+}
+
+.choice input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}

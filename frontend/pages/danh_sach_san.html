@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt sân cầu lông tại Đà Nẵng - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/field.css">
+  <link rel="stylesheet" href="../css/components/card.css">
+  <link rel="stylesheet" href="../css/components/badge.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <link rel="stylesheet" href="../css/components/pagination.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    /* 1. Top Filter Card */
+    .venue-filter-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-grid-row {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 1.2fr 1.2fr 1.2fr auto;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 1200px) {
+      .filter-grid-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .filter-grid-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filter-item-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .filter-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 42px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+      gap: 8px;
+    }
+    .filter-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .filter-input-wrap select,
+    .filter-input-wrap input {
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      color: #0f172a;
+      outline: none !important;
+      box-shadow: none !important;
+      width: 100%;
+      height: 100%;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-input-wrap select:focus,
+    .filter-input-wrap select:focus-visible,
+    .filter-input-wrap input:focus,
+    .filter-input-wrap input:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .filter-input-wrap input::placeholder {
+      color: #94a3b8;
+    }
+
+    .filter-icon {
+      color: #64748b;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .btn-filter-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0 20px;
+      height: 42px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+      white-space: nowrap;
+    }
+    .btn-filter-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    /* 3. Results Header Row */
+    .results-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .results-count-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .results-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-dropdown-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 38px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .sort-dropdown-wrap select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      outline: none !important;
+      box-shadow: none !important;
+      cursor: pointer;
+    }
+    .sort-dropdown-wrap select:focus,
+    .sort-dropdown-wrap select:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 4. 4-Cards Grid on Desktop */
+    .venues-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1240px) {
+      .venues-grid-4 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 900px) {
+      .venues-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 580px) {
+      .venues-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Site Header (Initialized by initNav('courts')) -->
+  <header class="site-header"></header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 16px; padding-bottom: 60px;">
+    <div class="app-container">
+
+      <!-- Page Title Header (matching user mockup Image 1) -->
+      <div class="page-title-header" style="margin-top: 30px; margin-bottom: 20px;">
+        <h1 style="font-size: 40px; font-weight: 800; color: #0a2563; margin: 0 0 6px 0; letter-spacing: -0.02em;">Danh sách sân cầu lông</h1>
+      </div>
+
+      <!-- 1. Top Search & Filter Bar Card -->
+      <form class="venue-filter-card" id="form-filters">
+        <div class="filter-grid-row">
+          <!-- 1. Tìm kiếm -->
+          <div class="filter-item-group">
+            <label class="filter-label-text" for="filter-keyword">Tìm kiếm</label>
+            <div class="filter-input-wrap">
+              <span class="material-symbols-outlined filter-icon">search</span>
+              <input type="text" id="filter-keyword" placeholder="Nhập tên sân hoặc địa chỉ..." autocomplete="off">
+            </div>
+          </div>
+
+          <!-- 2. Khu vực -->
+          <div class="filter-item-group">
+            <label class="filter-label-text" for="filter-area">Khu vực</label>
+            <div class="filter-input-wrap">
+              <span class="material-symbols-outlined filter-icon">location_on</span>
+              <select id="filter-area">
+                <option value="">Tất cả khu vực</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Ngày đặt -->
+          <div class="filter-item-group">
+            <label class="filter-label-text" for="filter-date">Ngày đặt</label>
+            <div class="filter-input-wrap">
+              <span class="material-symbols-outlined filter-icon">calendar_month</span>
+              <input type="date" id="filter-date">
+            </div>
+          </div>
+
+          <!-- 4. Khung giờ -->
+          <div class="filter-item-group">
+            <label class="filter-label-text" for="filter-time">Khung giờ</label>
+            <div class="filter-input-wrap">
+              <span class="material-symbols-outlined filter-icon">schedule</span>
+              <select id="filter-time">
+                <option value="">Chọn khung giờ</option>
+                <option value="morning">Sáng (05:00 - 12:00)</option>
+                <option value="afternoon">Chiều (12:00 - 19:00)</option>
+                <option value="evening">Tối / cao điểm (19:00 - 22:30)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 5. Giá -->
+          <div class="filter-item-group">
+            <label class="filter-label-text" for="filter-price">Giá</label>
+            <div class="filter-input-wrap">
+              <span class="material-symbols-outlined filter-icon">payments</span>
+              <select id="filter-price">
+                <option value="">Tất cả mức giá</option>
+                <option value="low">Dưới 80.000đ</option>
+                <option value="mid">80.000đ - 120.000đ</option>
+                <option value="high">Trên 120.000đ</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 6. Button Lọc kết quả -->
+          <div>
+            <button type="submit" class="btn-filter-submit">
+              <span class="material-symbols-outlined" style="font-size:18px;">tune</span>
+              <span>Lọc kết quả</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- 3. Results Header Bar -->
+      <div class="results-header-bar">
+        <div class="results-count-title" id="venue-count-label">
+          Đang tải danh sách sân...
+        </div>
+
+        <div class="results-tools">
+          <div class="sort-dropdown-wrap">
+            <span class="material-symbols-outlined" style="font-size:18px; color:#64748b;">swap_vert</span>
+            <select id="sort-select">
+              <option value="relevant">Sắp xếp: Phù hợp nhất</option>
+              <option value="price-asc">Giá thấp đến cao</option>
+              <option value="price-desc">Giá cao đến thấp</option>
+              <option value="rating">Đánh giá cao nhất</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 4-Cards Grid on Desktop -->
+      <div class="venues-grid-4" id="venue-list">
+        <!-- Rendered dynamically by js/pages/danh_sach_san.js -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 0; color: var(--ink-soft);">
+          Đang tải dữ liệu sân...
+        </div>
+      </div>
+
+      <!-- 5. Reusable Pagination Component Container -->
+      <div id="venue-pagination"></div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" style="background:#ffffff; border-top:1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--ink-soft);">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+          <a href="ghep_san.html">Ghép cặp</a>
+          <a href="dang_nhap.html">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/danh_sach_san.js"></script>
+</body>
+</html>

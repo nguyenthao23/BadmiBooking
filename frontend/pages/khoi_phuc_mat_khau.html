@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khôi phục mật khẩu – BadmiBook</title>
+  <link rel="stylesheet" href="../css/pages/repair-flows.css?v=2026110902">
+  <style>
+    /* Đảm bảo ô nhập mật khẩu hiển thị 100% đồng bộ với các ô nhập phía trên */
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #27473d;
+      margin-bottom: 14px;
+    }
+    .input-field,
+    label > input,
+    .pw-wrap input,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input#otp,
+    input#new-password,
+    input#confirm-password {
+      display: block !important;
+      width: 100% !important;
+      font: inherit;
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+      padding: 11px 14px !important;
+      border: 1.5px solid #c5d3cd !important;
+      border-radius: 8px !important;
+      background: #ffffff !important;
+      color: #18322b !important;
+      box-sizing: border-box !important;
+      transition: all 0.2s ease;
+    }
+    label > input,
+    .input-field {
+      margin-top: 6px;
+    }
+    .pw-wrap {
+      position: relative !important;
+      display: block !important;
+      width: 100% !important;
+      margin-top: 6px;
+      box-sizing: border-box !important;
+    }
+    .pw-wrap input {
+      margin-top: 0 !important;
+      padding-right: 44px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .input-field:focus,
+    label > input:focus,
+    .pw-wrap input:focus,
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #17644c !important;
+      box-shadow: 0 0 0 3px rgba(23, 100, 76, 0.12) !important;
+    }
+    .pw-toggle {
+      position: absolute !important;
+      right: 8px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 32px !important;
+      height: 32px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 6px !important;
+      box-shadow: none !important;
+      color: #6a8277 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: color 0.15s ease, background-color 0.15s ease !important;
+      z-index: 2 !important;
+    }
+    .pw-toggle:hover {
+      color: #17644c !important;
+      background-color: rgba(23, 100, 76, 0.08) !important;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="trang_chu.html" class="brand-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      BadmiBook
+    </a>
+    
+    <h1>Khôi phục mật khẩu</h1>
+    <p class="instruction-text">Mã được gửi qua email và chỉ dùng một lần. Không chia sẻ mã với người khác.</p>
+
+    <!-- Bước 1: Nhập email để nhận mã OTP -->
+    <div class="step-section">
+      <div class="step-header">
+        <span class="step-badge">1</span>
+        <h2 class="step-title">Nhận mã xác thực qua Gmail</h2>
+      </div>
+      <form id="send">
+        <label for="email">
+          Email đăng ký tài khoản
+          <input id="email" class="input-field" type="email" placeholder="ví dụ: email@gmail.com" autocomplete="email" required maxlength="254">
+        </label>
+        <button type="submit" id="btn-send-otp">Gửi mã khôi phục</button>
+      </form>
+    </div>
+
+    <!-- Bước 2: Nhập OTP và mật khẩu mới -->
+    <div class="step-section">
+      <div class="step-header">
+        <span class="step-badge">2</span>
+        <h2 class="step-title">Thiết lập mật khẩu mới</h2>
+      </div>
+      <form id="reset">
+        <label for="otp">
+          Mã gồm 6 chữ số
+          <input id="otp" class="input-field" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Nhập 6 số được gửi về Gmail" autocomplete="one-time-code" required>
+        </label>
+
+        <label for="new-password">
+          Mật khẩu mới
+          <div class="pw-wrap">
+            <input id="new-password" class="input-field" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <button type="button" class="pw-toggle" data-target="new-password" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <label for="confirm-password">
+          Nhập lại mật khẩu
+          <div class="pw-wrap">
+            <input id="confirm-password" class="input-field" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <button type="button" class="pw-toggle" data-target="confirm-password" aria-label="Hiện/ẩn mật khẩu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" id="btn-reset">Đặt lại mật khẩu</button>
+      </form>
+    </div>
+
+    <p class="back-to-login">
+      <a href="dang_nhap.html">← Trở về đăng nhập</a>
+    </p>
+
+    <!-- Inline Status notification -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════
+       POPUP THÔNG BÁO LỖI OTP & CHO GỬI LẠI OTP KHÁC
+       ══════════════════════════════════════════════════════ -->
+  <div id="otp-error-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-err-title">
+    <div class="modal-card">
+      <div class="modal-icon error">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="modal-err-title">Mã xác thực không đúng</h3>
+      <p class="modal-desc" id="otp-error-text">
+        Mã OTP bạn nhập không chính xác hoặc đã hết hiệu lực. Bạn có muốn gửi lại mã OTP mới về Gmail không?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-close-error-modal">Thử nhập lại</button>
+        <button type="button" class="btn btn-primary" id="btn-resend-new-otp">Gửi lại mã OTP khác</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       POPUP THÔNG BÁO ĐỔI MẬT KHẨU THÀNH CÔNG & CHUYỂN HƯỚNG
+       ══════════════════════════════════════════════════════ -->
+  <div id="success-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+    <div class="modal-card">
+      <div class="modal-icon success">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="modal-success-title">Đổi mật khẩu thành công!</h3>
+      <p class="modal-desc">
+        Mật khẩu tài khoản của bạn đã được cập nhật thành công. Đang tự động chuyển hướng về trang đăng nhập trong <strong id="redirect-countdown">2</strong> giây...
+      </p>
+      <div class="modal-actions">
+        <a href="dang_nhap.html" class="btn btn-primary" id="btn-goto-login">Đăng nhập ngay</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/khoi_phuc_mat_khau.js"></script>
+</body>
+</html>

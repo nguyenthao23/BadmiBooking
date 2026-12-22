@@ -1,0 +1,46 @@
+/* Table Component */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 12px var(--s4);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.table th {
+  background-color: var(--paper-dim);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background-color: var(--paper-hover);
+}
+
+/* Empty state in table */
+.table-empty {
+  text-align: center;
+  padding: var(--s8) var(--s4);
+  color: var(--ink-soft);
+}

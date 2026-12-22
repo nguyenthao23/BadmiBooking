@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập &amp; Đăng ký - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font, 'Be Vietnam Pro', sans-serif);
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ── Full-screen two-column split ── */
+    .auth-page {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════
+       LEFT PANEL – Exact Visual Banner Matching Design
+    ══════════════════════════════ */
+    .auth-hero {
+      flex: 0 0 50%;
+      position: relative;
+      overflow: hidden;
+      background: #0b3767 url('../assets/images/Anh_dang_nhap.png') center 54% / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      padding: 44px 52px;
+      box-sizing: border-box;
+    }
+
+    .auth-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(4, 24, 52, 0.74) 0%, rgba(4, 24, 52, 0.48) 58%, rgba(4, 24, 52, 0.28) 100%);
+    }
+
+    /* Brand Logo Link */
+    .auth-hero__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+    .auth-hero__brand:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+    .auth-hero__brand-image {
+      display: block;
+      width: 150px;
+      max-height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(255, 255, 255, 0.28));
+    }
+
+    /* Heading Copy */
+    .auth-hero__copy {
+      position: relative;
+      z-index: 1;
+      margin-top: 38px;
+    }
+    .auth-hero__title {
+      font-size: clamp(1.85rem, 2.5vw, 2.45rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .auth-hero__subtitle {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.55;
+      margin-top: 14px;
+      max-width: 440px;
+    }
+
+    /* 3 Feature items with circular badges */
+    .auth-hero__features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .auth-hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .auth-hero-feature__badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    .auth-hero-feature__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .auth-hero-feature__title {
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .auth-hero-feature__desc {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    /* ══════════════════════════════
+       RIGHT PANEL – Clean Form
+    ══════════════════════════════ */
+    .auth-form-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow-y: auto;
+    }
+
+    /* Top-right "Chưa có tài khoản?" navigation */
+    .auth-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 48px;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .auth-topbar__link {
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 150ms ease;
+    }
+    .auth-topbar__link:hover { color: #0369a1; }
+    .auth-topbar__link svg { transition: transform 150ms ease; }
+    .auth-topbar__link:hover svg { transform: translateX(3px); }
+
+    /* Centered form wrapper */
+    .auth-form-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 48px 48px;
+    }
+
+    .auth-form-wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* ── Heading Block ── */
+    .auth-form-wrap__title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .auth-form-wrap__sub {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    /* Hidden internal tabs for script state management */
+    .auth-tabs-hidden {
+      display: none;
+    }
+
+    /* ── Form Field ── */
+    .auth-field {
+      margin-bottom: 18px;
+    }
+
+    .auth-field__label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .auth-field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .auth-field__label-row label {
+      margin-bottom: 0;
+    }
+
+    .auth-field__forgot {
+      font-size: 0.82rem;
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 150ms;
+    }
+    .auth-field__forgot:hover { color: #0369a1; text-decoration: underline; }
+
+    /* Input with inside left/right icons */
+    .auth-input-wrap {
+      position: relative;
+    }
+
+    .auth-input-wrap__icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-input-wrap__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .auth-input-wrap__toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94a3b8;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      transition: color 150ms;
+    }
+    .auth-input-wrap__toggle:hover { color: #475569; }
+    .auth-input-wrap__toggle svg { width: 19px; height: 19px; }
+
+    .auth-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px 0 42px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: var(--font, 'Be Vietnam Pro', sans-serif);
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+      outline: none;
+    }
+
+    .auth-input::placeholder { color: #94a3b8; }
+
+    .auth-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .auth-input--pw {
+      padding-right: 44px;
+    }
+
+    /* Required mark (red asterisk) */
+    .auth-required {
+      color: #ef4444;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    /* Error feedback states */
+    .auth-input.is-error {
+      border-color: #ef4444 !important;
+      background-color: #fef2f2 !important;
+    }
+    .auth-input.is-error:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    }
+    .auth-field-error {
+      color: #ef4444;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .auth-field-error.visible {
+      display: flex;
+    }
+
+    /* Custom Select with inside icon & arrow */
+    select.auth-input {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+
+    .auth-input-wrap__chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Owner Section Styles */
+    .auth-section-divider {
+      margin: 22px 0 16px;
+      padding-top: 18px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .auth-section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+
+    .auth-section-title svg {
+      color: #0284c7;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .auth-info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      margin: 6px 0 22px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #0369a1;
+    }
+
+    .auth-info-box svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #0284c7;
+    }
+
+    .auth-address-preview {
+      margin-top: 7px;
+      font-size: 0.8rem;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .auth-address-preview svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: #0284c7;
+    }
+
+    /* ── Remember me Checkbox ── */
+    .auth-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 24px;
+      font-size: 0.88rem;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auth-remember input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #0284c7;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* ── Submit Button ── */
+    .auth-submit {
+      width: 100%;
+      height: 48px;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: var(--font, 'Be Vietnam Pro', sans-serif);
+      cursor: pointer;
+      transition: all 180ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+    }
+
+    .auth-submit:hover:not(:disabled) {
+      background: #0369a1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.36);
+    }
+
+    .auth-submit:active:not(:disabled) { transform: none; }
+    .auth-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* ── Social Login Divider ── */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0 20px;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* ── Social Buttons Row (Even, spacious gap) ── */
+    .auth-social-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .auth-social-btn {
+      width: 52px;
+      height: 52px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 160ms ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .auth-social-btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-social-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ── Role Pills (Register Only – Clean, No Emoji) ── */
+    .role-group {
+      margin-bottom: 18px;
+    }
+
+    .role-group__label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .role-pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .role-pill {
+      flex: 1;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #64748b;
+      font-family: var(--font, 'Be Vietnam Pro', sans-serif);
+      transition: all 150ms ease;
+    }
+
+    .role-pill:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .role-pill.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    /* ── Back to Home Link ── */
+    .auth-back {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .auth-back a {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 150ms;
+    }
+
+    .auth-back a:hover { color: #0284c7; }
+
+    .hidden { display: none !important; }
+
+    /* ── OTP Modal Dialog (Căn chính giữa màn hình) ── */
+    dialog#reg-otp-modal {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      inset: 0;
+      margin: auto !important;
+      max-width: 460px;
+      width: calc(100vw - 32px);
+      height: fit-content;
+      max-height: calc(100vh - 32px);
+      border-radius: 16px;
+      padding: 0;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      overflow-y: auto;
+      z-index: 99999;
+    }
+
+    dialog#reg-otp-modal:not([open]) {
+      display: none !important;
+    }
+
+    dialog#reg-otp-modal[open] {
+      animation: modalPopCenter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPopCenter {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Modal Backdrop */
+    dialog#reg-otp-modal::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    @keyframes pulse-highlight {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(66, 133, 244, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(66, 133, 244, 0.2); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(66, 133, 244, 0); }
+    }
+    .pulse-highlight {
+      animation: pulse-highlight 1.2s ease-in-out 3;
+      border-color: #4285f4 !important;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .auth-hero { display: none; }
+      .auth-form-panel { flex: 1; }
+      .auth-topbar { padding: 16px 24px; }
+      .auth-form-center { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-page">
+
+    <!-- ══ LEFT PANEL: Exact Visual Banner Matching Design ══ -->
+    <div class="auth-hero">
+      <!-- Brand Logo Link -->
+      <a href="trang_chu.html" class="auth-hero__brand" title="Về trang chủ BadmiBook">
+        <img src="../assets/images/logo.png" alt="BadmiBook" class="auth-hero__brand-image">
+      </a>
+
+      <!-- Headline & Subtitle -->
+      <div class="auth-hero__copy">
+        <h1 class="auth-hero__title">
+          Đặt sân cầu lông<br>
+          dễ dàng &amp; nhanh chóng
+        </h1>
+        <p class="auth-hero__subtitle">
+          Kết nối hàng trăm sân cầu lông chất lượng cao.<br>
+          Đặt lịch chỉ trong vài bước đơn giản.
+        </p>
+      </div>
+
+      <!-- 3 Feature Highlights with circular glass badges -->
+      <div class="auth-hero__features">
+        <div class="auth-hero-feature">
+          <div class="auth-hero-feature__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="auth-hero-feature__content">
+            <div class="auth-hero-feature__title">Đa dạng sân bãi</div>
+            <div class="auth-hero-feature__desc">Hàng trăm sân chất lượng, nhiều khu vực.</div>
+          </div>
+        </div>
+
+        <div class="auth-hero-feature">
+          <div class="auth-hero-feature__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M13 2L3 14h7l-2 8 11-13h-7l2-7z"/>
+            </svg>
+          </div>
+          <div class="auth-hero-feature__content">
+            <div class="auth-hero-feature__title">Đặt nhanh chóng</div>
+            <div class="auth-hero-feature__desc">Chỉ vài bước để hoàn tất đặt sân.</div>
+          </div>
+        </div>
+
+        <div class="auth-hero-feature">
+          <div class="auth-hero-feature__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="auth-hero-feature__content">
+            <div class="auth-hero-feature__title">An toàn &amp; tin cậy</div>
+            <div class="auth-hero-feature__desc">Thanh toán linh hoạt, hỗ trợ 24/7.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RIGHT PANEL: Clean Form ══ -->
+    <div class="auth-form-panel">
+
+      <!-- Topbar Switch Link -->
+      <div class="auth-topbar">
+        <a href="#" class="auth-topbar__link" id="btn-topbar-switch">
+          <span id="topbar-link-text">Đăng ký ngay</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Centered Form Block -->
+      <div class="auth-form-center">
+        <div class="auth-form-wrap">
+
+          <!-- Title -->
+          <h2 class="auth-form-wrap__title" id="form-panel-title">Chào mừng trở lại!</h2>
+          <p class="auth-form-wrap__sub" id="form-panel-sub">Đăng nhập để tiếp tục sử dụng Badmi Booking.</p>
+
+          <!-- Hidden internal tabs for script state management -->
+          <div class="auth-tabs-hidden" role="tablist">
+            <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Đăng nhập</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Đăng ký</button>
+          </div>
+
+          <!-- ── 1. LOGIN FORM ── -->
+          <form id="form-login" method="POST" novalidate>
+
+            <div class="auth-field">
+              <label for="login-username">Email <span class="auth-required">*</span></label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input
+                  class="auth-input"
+                  type="email"
+                  id="login-username"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="Nhập email của bạn"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <div class="auth-field__label-row">
+                <label for="login-password">Mật khẩu <span class="auth-required">*</span></label>
+                <a href="khoi_phuc_mat_khau.html" id="link-forgot" class="auth-field__forgot">Quên mật khẩu?</a>
+              </div>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input
+                  class="auth-input auth-input--pw"
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  autocomplete="current-password"
+                  placeholder="Nhập mật khẩu"
+                  required
+                >
+                <button type="button" class="auth-input-wrap__toggle" id="toggle-login-pw" aria-label="Hiện/ẩn mật khẩu">
+                  <svg id="icon-eye-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <label class="auth-remember">
+              <input type="checkbox" id="remember-login" checked>
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+
+            <button type="submit" class="auth-submit" id="btn-login-submit">
+              <span>Đăng nhập</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Social Divider -->
+            <div class="auth-divider">Hoặc đăng nhập nhanh với</div>
+
+            <!-- Social Login Icons with Even 24px Gap -->
+            <div class="auth-social-row">
+              <!-- Google -->
+              <button type="button" class="auth-social-btn" id="btn-google-login" title="Đăng nhập nhanh với Google">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- ── 2. REGISTER FORM ── -->
+          <form id="form-register" method="POST" class="hidden" novalidate>
+
+            <!-- Role Selector: NO EMOJIS -->
+            <div class="role-group">
+              <div class="role-pills" id="register-role-selector">
+                <button type="button" class="role-pill active" data-role="KHACH_HANG">Khách hàng</button>
+                <button type="button" class="role-pill" data-role="CHU_SAN">Chủ sân</button>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="reg-name">Họ và tên <span class="auth-required">*</span></label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input class="auth-input" type="text" id="reg-name" name="fullName" placeholder="Ví dụ: Nguyễn Văn A" minlength="2" maxlength="120" autocomplete="name" required>
+              </div>
+              <div class="auth-field-error" id="err-reg-name"></div>
+            </div>
+
+            <div class="auth-field" id="field-reg-identifier">
+              <label for="reg-identifier">Gmail <span class="auth-required">*</span></label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input class="auth-input" type="email" id="reg-identifier" name="email" placeholder="Nhập Gmail của bạn (ví dụ: name@gmail.com)" autocomplete="email" required>
+              </div>
+              <div class="auth-field-error" id="err-reg-identifier"></div>
+            </div>
+
+            <div class="auth-field">
+              <label for="reg-password">Mật khẩu <span class="auth-required">*</span></label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input class="auth-input auth-input--pw" type="password" id="reg-password" name="password" placeholder="Tối thiểu 8 ký tự" minlength="8" maxlength="128" autocomplete="new-password" required>
+                <button type="button" class="auth-input-wrap__toggle" id="toggle-reg-pw" aria-label="Hiện/ẩn mật khẩu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="auth-field-error" id="err-reg-password"></div>
+            </div>
+
+            <div class="auth-field" style="margin-bottom: 20px;">
+              <label for="reg-repassword">Nhập lại mật khẩu <span class="auth-required">*</span></label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-wrap__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input class="auth-input" type="password" id="reg-repassword" name="repassword" placeholder="Khớp với mật khẩu trên" minlength="8" maxlength="128" autocomplete="new-password" required>
+              </div>
+              <div class="auth-field-error" id="err-reg-repassword"></div>
+            </div>
+
+            <!-- Owner Section: Thông tin cơ sở chủ sân (hiển thị khi chọn role Chủ sân) -->
+            <div id="owner-fields" class="owner-fields hidden" hidden>
+              <div class="auth-section-divider">
+                <h3 class="auth-section-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V7l8-4v18"/>
+                    <path d="M19 21V11l-6-4"/>
+                    <path d="M9 9v.01"/>
+                    <path d="M9 12v.01"/>
+                    <path d="M9 15v.01"/>
+                    <path d="M9 18v.01"/>
+                  </svg>
+                  <span>Thông tin cơ sở chủ sân</span>
+                </h3>
+              </div>
+
+              <div class="auth-field">
+                <label for="reg-venue-name">Tên cơ sở <span class="auth-required">*</span></label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-wrap__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </span>
+                  <input class="auth-input" type="text" id="reg-venue-name" name="venueName" minlength="2" maxlength="180" autocomplete="organization" placeholder="Ví dụ: Sân Cầu Lông Kỳ Đồng">
+                </div>
+                <div class="auth-field-error" id="err-reg-venue-name"></div>
+              </div>
+
+              <div class="auth-field" id="field-reg-venue-phone">
+                <label for="reg-venue-phone">Số điện thoại liên hệ cơ sở <span class="auth-required">*</span></label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-wrap__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <input class="auth-input" type="tel" id="reg-venue-phone" name="venuePhone" maxlength="12" inputmode="numeric" placeholder="0905 123 456 (10 số)" autocomplete="tel">
+                </div>
+                <div class="auth-field-error" id="err-reg-venue-phone"></div>
+              </div>
+
+              <div class="auth-field">
+                <label for="reg-venue-area">Khu vực (Xã / Phường) <span class="auth-required">*</span></label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-wrap__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <select class="auth-input auth-select" id="reg-venue-area" name="venueArea">
+                    <option value="">Chọn xã / phường từ hệ thống</option>
+                  </select>
+                  <span class="auth-input-wrap__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </div>
+                <div class="auth-field-error" id="err-reg-venue-area"></div>
+              </div>
+
+              <div class="auth-field">
+                <label for="reg-venue-address">Địa chỉ cụ thể (Số nhà, tên đường...) <span class="auth-required">*</span></label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-wrap__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                  </span>
+                  <input class="auth-input" type="text" id="reg-venue-address" name="venueAddress" maxlength="300" placeholder="Ví dụ: 123 Lê Duẩn">
+                </div>
+                <div class="auth-field-error" id="err-reg-venue-address"></div>
+                <!-- Live preview when combining street address + selected ward -->
+                <div id="venue-address-preview-wrap" class="auth-address-preview hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span><strong>Địa chỉ hiển thị:</strong> <span id="venue-address-preview-text"></span></span>
+                </div>
+              </div>
+
+              <div class="auth-info-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                <span id="owner-note-text">Sân và giờ hoạt động sẽ được bổ sung trong trang quản lý sau khi tạo tài khoản. Cơ sở chỉ nhận đặt lịch sau khi hoàn thiện thông tin và được Admin duyệt.</span>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit" id="btn-register-submit">
+              <span>Tạo tài khoản</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+          </form>
+
+          <!-- Back to Home -->
+          <div class="auth-back">
+            <a href="trang_chu.html">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+              Quay về trang chủ
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       POPUP XÁC THỰC OTP ĐĂNG KÝ GMAIL & GỘP TÀI KHOẢN
+       ══════════════════════════════════════════════════════ -->
+  <dialog id="reg-otp-modal" class="modal">
+    <div style="padding: 24px;">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <div style="width: 56px; height: 56px; margin: 0 auto 14px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h3 id="reg-otp-title" style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Xác thực mã OTP</h3>
+        <p id="reg-otp-desc" style="font-size: 0.9rem; color: #64748b; line-height: 1.45;">Mã xác thực gồm 6 số đã được gửi tới Gmail:<br><strong id="reg-otp-target-email" style="color: #0284c7;"></strong></p>
+      </div>
+
+      <form id="form-reg-otp" novalidate>
+        <div class="auth-field" style="margin-bottom: 16px;">
+          <label for="reg-otp-code" style="text-align: center; display: block; margin-bottom: 8px;">Nhập mã 6 chữ số <span class="auth-required">*</span></label>
+          <input
+            class="auth-input"
+            type="text"
+            id="reg-otp-code"
+            name="otp"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            autocomplete="one-time-code"
+            placeholder="------"
+            style="text-align: center; font-size: 1.6rem; letter-spacing: 8px; font-weight: 700; height: 54px;"
+            required
+          >
+          <div class="auth-field-error" id="err-reg-otp" style="justify-content: center;"></div>
+        </div>
+
+        <button type="submit" class="auth-submit" id="btn-verify-reg-otp" style="margin-top: 8px;">
+          <span>Xác nhận &amp; Đăng nhập</span>
+        </button>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 0.86rem;">
+          <button type="button" id="btn-cancel-reg-otp" style="background: none; border: none; color: #64748b; cursor: pointer; padding: 4px;">Quay lại</button>
+          <button type="button" id="btn-resend-reg-otp" style="background: none; border: none; color: #0284c7; font-weight: 600; cursor: pointer; padding: 4px;">Gửi lại mã</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/pages/dang_nhap.js"></script>
+
+  <script>
+    // Toggle show/hide password
+    function togglePw(inputId, btnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!inp || !btn) return;
+      btn.addEventListener('click', () => {
+        const isHidden = inp.type === 'password';
+        inp.type = isHidden ? 'text' : 'password';
+        btn.innerHTML = isHidden
+          ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+          : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      });
+    }
+    togglePw('login-password', 'toggle-login-pw');
+    togglePw('reg-password', 'toggle-reg-pw');
+
+    // Top-bar switch between login/register tabs
+    const topbarBtn = document.getElementById('btn-topbar-switch');
+    const topbarLabel = document.getElementById('topbar-label');
+    const topbarLinkText = document.getElementById('topbar-link-text');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+
+    function syncTopbar(isLoginActive) {
+      if (isLoginActive) {
+        topbarLinkText.textContent = 'Đăng ký ngay';
+      } else {
+        topbarLinkText.textContent = 'Đăng nhập ngay';
+      }
+    }
+
+    topbarBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isLoginActive = tabLogin.classList.contains('active');
+      if (isLoginActive) {
+        tabRegister.click();
+      } else {
+        tabLogin.click();
+      }
+    });
+
+    // Observe tab changes to update topbar
+    const observer = new MutationObserver(() => {
+      syncTopbar(tabLogin.classList.contains('active'));
+    });
+    if (tabLogin) observer.observe(tabLogin, { attributes: true, attributeFilter: ['class'] });
+    if (tabRegister) observer.observe(tabRegister, { attributes: true, attributeFilter: ['class'] });
+  </script>
+
+</body>
+</html>

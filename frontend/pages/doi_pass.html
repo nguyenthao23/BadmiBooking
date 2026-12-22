@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đổi mật khẩu - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/field.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    .form-card {
+      max-width: 480px;
+      margin: var(--s8) auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: var(--s8);
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="site-header__inner">
+        <a href="trang_chu.html" class="site-brand">
+          <img class="brand-logo-image" src="../assets/images/logo.png" alt="BadmiBook">
+        </a>
+        <nav class="site-nav">
+          <a href="trang_chu.html" class="nav-link">Trang chủ</a>
+          <a href="danh_sach_san.html" class="nav-link">Danh sách sân</a>
+          <a href="ghep_san.html" class="nav-link">Ghép sân</a>
+          <a href="lich_dat_cua_toi.html" class="nav-link">Lịch đặt</a>
+        </nav>
+        <div class="header-actions" id="header-actions">
+          <a href="dang_nhap.html" class="btn btn--sm btn--primary">Đăng nhập</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="app-container">
+      <div class="form-card">
+        <h1 id="page-title" style="font-size: var(--text-2xl); font-weight: var(--weight-bold); margin-bottom: var(--s2);">Đổi mật khẩu</h1>
+        <p id="page-desc" style="color: var(--ink-soft); font-size: var(--text-sm); margin-bottom: var(--s6);">Bảo vệ tài khoản bằng mật khẩu có độ dài tối thiểu 8 ký tự.</p>
+
+        <form id="form-password">
+          <div class="field" id="field-current-pwd">
+            <label class="field__label" for="pwd-current">Mật khẩu hiện tại</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="password" class="field__input" id="pwd-current" required autocomplete="current-password" placeholder="Nhập mật khẩu hiện tại" style="padding-right: 40px;">
+              <button type="button" class="btn-toggle-pw" data-target="pwd-current" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: var(--ink-muted); display: flex; align-items: center; padding: 4px;" aria-label="Hiện/Ẩn mật khẩu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="pwd-new">Mật khẩu mới</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="password" class="field__input" id="pwd-new" required minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" style="padding-right: 40px;">
+              <button type="button" class="btn-toggle-pw" data-target="pwd-new" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: var(--ink-muted); display: flex; align-items: center; padding: 4px;" aria-label="Hiện/Ẩn mật khẩu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="pwd-confirm">Xác nhận mật khẩu mới</label>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="password" class="field__input" id="pwd-confirm" required autocomplete="new-password" placeholder="Nhập lại mật khẩu mới" style="padding-right: 40px;">
+              <button type="button" class="btn-toggle-pw" data-target="pwd-confirm" style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; color: var(--ink-muted); display: flex; align-items: center; padding: 4px;" aria-label="Hiện/Ẩn mật khẩu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4" style="border-top: 1px solid var(--line); margin-top: var(--s6);">
+            <a href="thong_tin_ca_nhan.html" class="btn btn--ghost">Quay lại</a>
+            <button type="submit" class="btn btn--primary" id="btn-submit-pwd">Cập nhật mật khẩu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/doi_pass.js"></script>
+</body>
+</html>
+
+

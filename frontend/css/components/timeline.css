@@ -1,0 +1,825 @@
+/* Interactive Court Matrix Timeline Board - Old UI Faithfully Restored & Modernized */
+
+/* 1. Sub-Navigation / Hero Bar */
+.court-subnav-hero {
+  background: var(--header-bg);
+  color: #ffffff;
+  padding: 16px 0;
+  box-shadow: 0 4px 12px rgba(7, 89, 133, 0.15);
+}
+
+.court-subnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.court-subnav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.subnav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+  flex-shrink: 0;
+}
+.subnav-back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.court-subnav-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.court-subnav-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-subnav-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.btn-subnav-price:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.date-picker-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.date-picker-card input[type="date"] {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.date-picker-card input[type="date"]:focus,
+.date-picker-card input[type="date"]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.venue-select-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.venue-select-card select {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.venue-select-card select:focus,
+.venue-select-card select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.venue-select-card select option {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* 2. Status Legend Ribbon */
+.court-status-legend-bar {
+  background: #034b73;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 0;
+}
+
+.court-status-legend-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.legend-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.legend-badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.legend-swatch.swatch-free {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.legend-swatch.swatch-selected {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.legend-swatch.swatch-booked {
+  background: #ef4444;
+}
+
+.legend-swatch.swatch-locked {
+  background: #334155;
+  color: #ffffff;
+}
+
+.legend-swatch.swatch-match {
+  background: #a855f7;
+}
+
+.legend-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #bae6fd;
+}
+
+/* 3. Interactive Badminton Court Grid Matrix Section */
+.timeline-canvas {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-top: 16px;
+  margin-bottom: 32px;
+}
+
+.timeline-scroll-wrap {
+  overflow-x: auto;
+  user-select: none;
+  scroll-behavior: smooth;
+  max-width: 100%;
+}
+
+:root {
+  --slot-count: 35;
+}
+
+.timeline-grid-inner {
+  min-width: 2050px;
+  width: 100%;
+}
+
+/* Sticky Headers & Columns */
+.sticky-time-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: stretch;
+}
+
+.sticky-header-corner {
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+  width: 220px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.sticky-court-col {
+  position: sticky;
+  left: 0;
+  z-index: 30;
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+  width: 220px;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.timeline-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--transition-fast);
+}
+
+.timeline-row:hover {
+  background-color: rgba(248, 250, 252, 0.7);
+}
+
+.timeline-row:last-child {
+  border-bottom: none;
+}
+
+/* Time Headers Track */
+.time-headers-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--slot-count, 35), minmax(48px, 1fr));
+  gap: 4px;
+  padding: 10px 6px;
+  text-align: center;
+  align-items: center;
+}
+
+.time-slot-label {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.time-slot-label.bold-hour {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Court Slots Track */
+.court-slots-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--slot-count, 35), minmax(48px, 1fr));
+  gap: 4px;
+  padding: 6px;
+  align-items: center;
+  height: 52px;
+}
+
+/* Slot Tile Styles */
+.court-slot,
+.slot-booked,
+.slot-locked,
+.slot-matching {
+  width: 100%;
+}
+
+.court-slot {
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 120ms ease;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  padding: 0;
+}
+
+.court-slot:hover:not(:disabled):not(.selected) {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.court-slot.selected {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.4);
+}
+
+.court-slot.selected .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.slot-booked {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed !important;
+  height: 40px;
+  user-select: none;
+}
+
+.slot-locked {
+  background: #334155 !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed !important;
+  height: 40px;
+  gap: 3px;
+  user-select: none;
+}
+
+.slot-locked .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.slot-matching {
+  background: #a855f7 !important;
+  border-color: #a855f7 !important;
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 40px;
+  user-select: none;
+}
+
+/* 4. Bottom Sticky Booking Summary & Action Bar (Restored Old UI) */
+.floating-summary-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #d97706;
+  color: #ffffff;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
+  padding: 12px 0;
+  animation: slide-up 200ms ease-out;
+}
+
+.summary-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-selection-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary-tennis-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.summary-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.summary-court-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.summary-duration-text {
+  font-size: 13px;
+  color: #fef3c7;
+  font-weight: 500;
+}
+
+.summary-timerange-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.summary-action-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.summary-price-box {
+  text-align: right;
+}
+
+.summary-price-label {
+  font-size: 11px;
+  color: #fef3c7;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.summary-price-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.btn-booking-proceed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #b45309;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  min-width: 190px;
+}
+
+.btn-booking-proceed:hover:not(:disabled) {
+  background: #fef3c7;
+  transform: translateY(-1px);
+}
+
+.btn-booking-proceed:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 5. Pricing Details Modal */
+.pricing-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pricing-modal-backdrop.hidden {
+  display: none;
+}
+
+.pricing-modal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  animation: modal-pop 150ms ease-out;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pricing-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.pricing-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.pricing-rate-card {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+
+.pricing-rate-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+}
+
+.pricing-rate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* Preferred court when arriving from a specific court detail link. */
+.court-row--preferred { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; background: rgba(2, 132, 199, .035); }
+
+/* Venue Search & Selection Modal Styles for Matchmaking Flow */
+.venue-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.venue-match-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transition: all 180ms ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.venue-match-card:hover {
+  border-color: var(--accent, #0284c7);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.12);
+  transform: translateY(-2px);
+}
+
+.venue-match-card__img-wrap {
+  width: 100%;
+  height: 130px;
+  position: relative;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+.venue-match-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+.venue-match-card:hover .venue-match-card__img {
+  transform: scale(1.04);
+}
+
+.venue-match-card__body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.venue-match-card__title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  line-height: 1.35;
+}
+
+.venue-match-card__meta {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.venue-match-card__price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #15803d;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-select-venue-match {
+  width: 100%;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--accent, #0284c7);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.btn-select-venue-match:hover {
+  background: #0369a1;
+}
+
+/* Area Chips */
+.area-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 140ms ease;
+}
+.area-chip:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.area-chip.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+/* Stepper Input */
+.stepper-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.btn-stepper {
+  width: 36px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+  user-select: none;
+}
+.btn-stepper:hover {
+  background: #e2e8f0;
+}
+.btn-stepper:active {
+  background: #cbd5e1;
+}
+.stepper-val {
+  width: 100% !important;
+  text-align: center;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  padding: 0 4px !important;
+  height: 38px !important;
+}
+
+/* Slot Skill Row */
+.slot-skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  gap: 10px;
+}
+.slot-skill-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+.slot-skill-select {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  background: #ffffff;
+  color: #1e293b;
+  outline: none;
+  cursor: pointer;
+}
+

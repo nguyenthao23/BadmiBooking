@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch đặt của tôi - Badmi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/button.css">
+  <link rel="stylesheet" href="../css/components/field.css">
+  <link rel="stylesheet" href="../css/components/badge.css">
+  <link rel="stylesheet" href="../css/components/table.css">
+  <link rel="stylesheet" href="../css/components/modal.css">
+  <link rel="stylesheet" href="../css/components/toast.css">
+  <link rel="stylesheet" href="../css/components/nav.css">
+  <style>
+    .page-title-section {
+      margin-top: 8px;
+      margin-bottom: 28px;
+    }
+    .page-title-main {
+      font-size: 40px;
+      font-weight: 800;
+      color: #0a2563;
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .page-subtitle-main {
+      font-size: 15px;
+      color: #64748b;
+      margin: 6px 0 0 0;
+    }
+    .btn-new-booking {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 24px;
+      min-height: 46px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-new-booking:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.38);
+    }
+    .btn-new-booking:active {
+      transform: translateY(0);
+    }
+    .booking-tabs {
+      display: flex;
+      gap: var(--s2);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: var(--s6);
+      overflow-x: auto;
+    }
+    .booking-tab {
+      padding: 11px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+    }
+    .booking-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Table row click & hover */
+    .table tbody tr.booking-row {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .table tbody tr.booking-row:hover {
+      background-color: #f8fafc;
+    }
+    .booking-code-cell {
+      color: #0f172a;
+      transition: color 0.15s ease;
+    }
+    .table tbody tr.booking-row:hover .booking-code-cell {
+      color: var(--accent);
+    }
+    .btn-view-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      background: var(--paper);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-view-detail:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: #f0f9ff;
+    }
+
+    /* Booking Detail Modal */
+    dialog.modal.booking-detail-dialog {
+      max-width: 640px;
+      width: calc(100% - 32px);
+      border-radius: 20px;
+      border: 1px solid var(--line, #e2e8f0);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+      padding: 0;
+    }
+    dialog.modal.booking-detail-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    .modal-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .modal-banner--warning {
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      color: #92400e;
+    }
+    .modal-banner--danger {
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      color: #991b1b;
+    }
+    .modal-banner--success {
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      color: #166534;
+    }
+    .modal-banner--info {
+      background: #f0f9ff;
+      border: 1px solid #e0f2fe;
+      color: #0369a1;
+    }
+    .modal-banner--neutral {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+    .modal-banner__icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 1px;
+    }
+    .modal-banner__title {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+    .modal-banner__desc {
+      font-size: 13px;
+      opacity: 0.95;
+    }
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 540px) {
+      .modal-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .modal-info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .modal-info-card__header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    .modal-info-card__header .material-symbols-outlined {
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .modal-field {
+      margin-bottom: 8px;
+    }
+    .modal-field:last-child {
+      margin-bottom: 0;
+    }
+    .modal-field__label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+    .modal-field__value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .price-box__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .price-box__row--total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .modal-payments-history {
+      margin-top: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .modal-payments-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header (Modern White Nav Restored from Mockup) -->
+  <header class="site-header">
+    <div class="app-container">
+      <div class="site-header__inner">
+        <!-- Brand Logo -->
+        <a href="trang_chu.html" class="site-brand">
+          <img class="brand-logo-image" src="../assets/images/logo.png" alt="BadmiBook">
+        </a>
+
+        <!-- Center Pill Navigation -->
+        <nav class="site-nav">
+          <a href="trang_chu.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">home</span>
+            <span>Trang chủ</span>
+          </a>
+          <a href="danh_sach_san.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">calendar_today</span>
+            <span>Đặt sân</span>
+          </a>
+          <a href="lich_dat_cua_toi.html" class="nav-pill active" aria-current="page">
+            <span class="material-symbols-outlined nav-pill-icon">event_note</span>
+            <span>Lịch đặt</span>
+          </a>
+          <a href="ghep_san.html" class="nav-pill">
+            <span class="material-symbols-outlined nav-pill-icon">groups</span>
+            <span>Ghép cặp</span>
+          </a>
+        </nav>
+
+        <!-- Right Header Actions (Rendered dynamically by nav.js) -->
+        <div class="header-actions" id="header-actions">
+          <button type="button" class="nav-icon-btn" title="Thông báo">
+            <span class="material-symbols-outlined" style="font-size:22px;">notifications</span>
+            <span class="nav-icon-badge"></span>
+          </button>
+          <a href="dang_nhap.html" class="nav-pill" style="padding: 7px 16px;">Đăng nhập</a>
+          <a href="dang_nhap.html#register" class="btn btn--primary btn--sm" style="border-radius:9999px; padding: 7px 18px; font-weight:700;">Đăng ký</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" style="padding-top: 40px; padding-bottom: 60px;">
+    <div class="app-container">
+      <div class="section-header page-title-section flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 class="page-title-main">Lịch đặt của tôi</h1>
+        </div>
+        <a href="danh_sach_san.html" class="btn-new-booking">
+          <span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+          <span>Đặt sân mới</span>
+        </a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="booking-tabs" role="tablist">
+        <button type="button" class="booking-tab active" data-status="ALL">Tất cả lịch đặt</button>
+        <button type="button" class="booking-tab" data-status="UPCOMING">Sắp tới</button>
+        <button type="button" class="booking-tab" data-status="COMPLETED">Đã hoàn thành</button>
+        <button type="button" class="booking-tab" data-status="CANCELLED">Đã hủy</button>
+      </div>
+
+      <!-- Bookings Table Container -->
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Mã đặt</th>
+              <th>Cơ sở & Sân</th>
+              <th>Ngày chơi</th>
+              <th>Khung giờ</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+              <th style="text-align: right;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr>
+              <td colspan="7" class="table-empty">
+                Đang tải lịch đặt của bạn...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Chi tiết lịch đặt sân -->
+  <dialog id="booking-detail-modal" class="modal booking-detail-dialog" aria-labelledby="modal-booking-title">
+    <div class="modal__header" style="padding: 16px 20px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:#f0f9ff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <span class="material-symbols-outlined" style="font-size:24px;">sports_tennis</span>
+        </div>
+        <div>
+          <h3 class="modal__title" id="modal-booking-title" style="font-size:18px;margin:0;line-height:1.2;">Chi tiết lịch đặt sân</h3>
+          <span id="modal-booking-code" style="font-size:13px;color:var(--ink-soft);font-weight:600;"></span>
+        </div>
+      </div>
+      <button type="button" class="modal__close" data-modal-close aria-label="Đóng">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="modal__body" id="modal-booking-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+      <!-- Nội dung chi tiết được điền bởi JS -->
+    </div>
+
+    <div class="modal__actions" id="modal-booking-actions" style="padding: 14px 20px; background: #f8fafc; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
+      <!-- Các nút thao tác được điền bởi JS -->
+    </div>
+  </dialog>
+
+  <!-- Modal Popup xác nhận thao tác -->
+  <dialog id="modal-confirm-action" class="modal modal-confirm-dialog" aria-labelledby="confirm-modal-title">
+    <div class="modal__header" style="padding: 16px 20px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div id="confirm-modal-icon-wrap" class="confirm-modal-icon-wrap" style="background: #fef2f2;">
+          <span class="material-symbols-outlined" id="confirm-modal-icon" style="color: var(--danger); font-size: 22px;">warning</span>
+        </div>
+        <h3 class="modal__title" id="confirm-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700;">Xác nhận thao tác</h3>
+      </div>
+      <button type="button" class="modal__close" data-modal-close aria-label="Đóng" title="Đóng">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="modal__body" id="confirm-modal-body" style="padding: 20px;">
+      <div id="confirm-modal-message" style="font-size: 14.5px; line-height: 1.55; color: var(--ink);"></div>
+      <div id="confirm-modal-input-container" style="display: none; margin-top: 14px;">
+        <input type="text" id="confirm-modal-input" class="field__input" style="width: 100%;" />
+      </div>
+    </div>
+    <div class="modal__actions" style="padding: 14px 20px; background: var(--paper-dim); border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="btn" id="confirm-modal-btn-cancel" data-modal-close>Quay lại</button>
+      <button type="button" class="btn btn--danger" id="confirm-modal-btn-ok">
+        <span id="confirm-modal-ok-text">Xác nhận</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="app-container">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <span>© 2026 Badmi Booking. Nền tảng đặt sân cầu lông trực tuyến Đà Nẵng.</span>
+        <div class="flex gap-4">
+          <a href="trang_chu.html">Trang chủ</a>
+          <a href="danh_sach_san.html">Danh sách sân</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/pages/lich_dat_cua_toi.js"></script>
+</body>
+</html>
+
+
