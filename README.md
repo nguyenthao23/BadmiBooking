@@ -138,8 +138,6 @@ Backend mặc định lắng nghe tại `http://localhost:5000`:
 - **Database Health Check**: `http://localhost:5000/api/health/db`
 - **Readiness Check**: `http://localhost:5000/api/health/ready`
 
-Thứ tự ưu tiên cấu hình: biến môi trường > User Secrets (`Development`) > `appsettings.Development.json` > `appsettings.json`.
-
 ---
 
 ### 4. Khởi Chạy Frontend
@@ -163,8 +161,6 @@ Truy cập:
 | **Khách hàng** (`KHACH_HANG`) | `khachhang.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Tìm kiếm sân, đặt lịch, thanh toán, ghép sân, đánh giá |
 | **Chủ sân** (`CHU_SAN`) | `chusan.mau@gmail.com` | `Password123@` | `database/02_seed_master.sql` | `EmailConfirmed = 1` · Quản lý 22 cơ sở mẫu, ma trận lịch, duyệt đơn, bảng giá, doanh thu |
 | **Quản trị viên** (`ADMIN`) | `admin@gmail.com` | `12345678` | `database/02_seed_master.sql` / `database/03_create_admin_account.sql` | `EmailConfirmed = 1` · KPI toàn sàn, duyệt hồ sơ pháp lý cơ sở, quản lý người dùng |
-
-> **Lưu ý về xác thực Gmail / OTP**: Các tài khoản mẫu trên đã đúng định dạng `@gmail.com` và được đánh dấu `EmailConfirmed = 1` để đăng nhập trực tiếp bằng email + mật khẩu. Tuy nhiên, đây là địa chỉ Gmail giả lập (không phải hộp thư thật) nên không thể nhận mã OTP thật cho luồng **Quên mật khẩu** hoặc dùng cho **Đăng nhập Google** — khi kiểm thử các luồng đó, hãy tự đăng ký bằng một Gmail thật trên trang `pages/dang_nhap.html`.
 
 ---
 
