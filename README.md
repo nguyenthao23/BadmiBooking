@@ -154,9 +154,6 @@ npx http-server frontend -p 5500 -c-1 --cors
 
 Truy cập:
 - `http://localhost:5500/` hoặc `http://localhost:5500/pages/trang_chu.html`
-
-> **Lưu ý VNPay Return URL**: Trong `backend/appsettings.json`, `Vnpay:FrontendReturnUrl` đang trỏ tới `http://127.0.0.1:5500/frontend/pages/vnpay_return.html`. Hãy điều chỉnh lại nếu bạn serve trực tiếp từ thư mục gốc `frontend/` (`/pages/vnpay_return.html`).
-
 ---
 
 ## Tài Khoản Mẫu Sau Khi Seed
